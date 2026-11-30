@@ -33,7 +33,7 @@ export function CoreChrome() {
     <div className="pointer-events-none absolute inset-x-0 top-0 z-50 hidden h-svh stage:block">
       <div className="pointer-events-auto absolute inset-x-4 top-3 flex items-center justify-between">
         <Link href="/" className="rounded-md font-display text-[1.375rem] font-bold tracking-[-0.03em] text-heading">
-          yogesh<span className="text-accent">*</span>
+          {profile.wordmark}<span className="text-accent">*</span>
           <span className="sr-only">{`${profile.name}, home`}</span>
         </Link>
         <button

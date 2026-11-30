@@ -17,7 +17,7 @@ const [sora, manrope, mono] = await Promise.all([
 ]);
 
 /**
- * 1200×630 card: "yogesh*" wordmark, the headline with its accent words, the role, and the
+ * 1200×630 card: the wordmark ("<short name>*"), the headline with its accent words, the role, and the
  * gradient packet with an orbit ring. All words come from content.ts.
  */
 export function renderSocialImage(): ImageResponse {
@@ -52,7 +52,7 @@ export function renderSocialImage(): ImageResponse {
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", width: 760 }}>
           <div style={{ display: "flex", fontFamily: "Sora", fontSize: 44, letterSpacing: -1.5 }}>
-            yogesh<span style={{ color: BRAND.accent }}>*</span>
+            {profile.wordmark}<span style={{ color: BRAND.accent }}>*</span>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>

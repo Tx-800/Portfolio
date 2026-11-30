@@ -1,9 +1,9 @@
 # CLAUDE.md
 
-Portfolio of **Yogesh Gangarde**, a full-stack developer who builds web apps, data pipelines and AI agents.
+**Company showcase** for **[COMPANY NAME]**, a studio that builds websites, automations and AI agents. Copy is written as "we", talking to a potential client. The company name, wordmark and email are placeholders at the top of `src/data/content.ts` until the owner fills them in.
 Concept: **"Follow the Data"**. One fixed 3D canvas, a camera path through 9 stations, and HTML chapter panels over it.
 Also `/classic` (no WebGL) and `/work/[slug]` (case studies).
-Phones and tablets get the mobile **Data Core** at the same URL: `src/proxy.ts` rewrites "/" to `/m` (user agent, or the `yg-device` cookie), and `DeviceSwitch` corrects wrong guesses in the browser (`lib/device.ts`).
+Phones and tablets get the mobile **Data Core** at the same URL: `src/proxy.ts` rewrites "/" to `/m` (user agent, or the `site-device` cookie), and `DeviceSwitch` corrects wrong guesses in the browser (`lib/device.ts`).
 
 **Read before working:** `PRD.md` (scope, content rules) · `UIUX.md` (design system, motion, chapters) · `TODO.md` (current phase).
 `AGENTS.md` is managed by `next dev`. Leave it alone. It points to the bundled docs in `node_modules/next/dist/docs/`; check them before using any Next API. This Next version has `cacheComponents` and `partialPrefetching` on, and Tailwind runs through `@tailwindcss/turbopack` (no PostCSS config). Avoid `new Date()` / request APIs in server components unless they're wrapped as the docs describe.
@@ -18,11 +18,13 @@ Phones and tablets get the mobile **Data Core** at the same URL: `src/proxy.ts` 
 - **Never invent** facts, numbers, clients, technologies or results. If something is missing, write `[placeholder: …]`; if it needs checking, write `[confirm: …]`. Both render in mono with a dashed underline via `<Txt>`.
 - Don't use "AI/ML" in the job title unless the owner confirms it. The title is a placeholder for now.
 - All copy lives in `src/data/content.ts`. Components never hard-code copy.
-- The employer is always **"a large real estate firm"**. Never show its name, or any internal database, schema or table names.
-- **Dates only where the owner gave them:** Elitenex Jan 2026, Masstech Apr 2026, OVI Oct 2026. No other dates (Experience has no dates or timeline). No résumé anywhere on the site.
-- Don't present Masstech's company stats (years, projects, clients) as Yogesh's achievements.
+- **Voice:** "we", outcome-led (trust, leads, less manual work, faster processes, reliable data). Short headlines, one-line supporting sentences.
+- **Never invent** client counts, years in business, testimonials, awards, ratings or numbers.
+- Never mention an employer. Automation solutions never name a client, company or internal system (no NDA details).
+- Real client names and links only where the owner approved them (OVI IoT Solutions, LocalPilot). Other client work stays anonymous.
+- **No dates** on projects or experience (Experience has no dates or timeline). No résumé anywhere on the site.
 - LocalPilot: always separate **Built** from **In progress**.
-- Times are shown in **IST**. No education section.
+- No education section.
 
 ## Commands
 ```bash

@@ -1,7 +1,7 @@
-import { MailIcon } from "lucide-react";
+import { MailIcon, MessageCircleIcon } from "lucide-react";
 import { Beat, BottomZone, TopZone } from "@/components/core/Beat";
 import { caption, ChapterTag, HeadingLine, sceneClass } from "@/components/core/parts";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+import { LinkedinIcon } from "@/components/ui/BrandIcons";
 import { Txt } from "@/components/ui/Txt";
 import { contact, coreText, getChapter } from "@/data/content";
 
@@ -59,29 +59,27 @@ export function ContactChapter() {
         </TopZone>
         <BottomZone>
           <div className="flex flex-wrap justify-center gap-2.5">
-            <a href={`mailto:${contact.email}`} className={`${pill} bg-heading text-bg`}>
-              <MailIcon aria-hidden="true" className="size-4" />
-              {coreText.links.email}
-            </a>
-            {contact.github ? (
-              <a href={contact.github} className={`${pill} border border-heading/30 text-heading`}>
-                <GithubIcon className="size-4" />
-                {coreText.links.github}
+            {contact.email ? (
+              <a href={`mailto:${contact.email}`} className={`${pill} bg-heading text-bg`}>
+                <MailIcon aria-hidden="true" className="size-4" />
+                {coreText.links.email}
               </a>
             ) : (
               <span className={`${pill} border border-dashed border-border-strong font-normal`}>
-                <Txt>{"[placeholder: GitHub URL]"}</Txt>
+                <Txt>{"[placeholder: business email]"}</Txt>
               </span>
             )}
-            {contact.linkedin ? (
+            {contact.phone && (
+              <a href={`https://wa.me/${contact.phone.replace(/\D/g, "")}`} className={`${pill} border border-heading/30 text-heading`}>
+                <MessageCircleIcon aria-hidden="true" className="size-4" />
+                {coreText.links.phone}
+              </a>
+            )}
+            {contact.linkedin && (
               <a href={contact.linkedin} className={`${pill} border border-heading/30 text-heading`}>
                 <LinkedinIcon className="size-4" />
                 {coreText.links.linkedin}
               </a>
-            ) : (
-              <span className={`${pill} border border-dashed border-border-strong font-normal`}>
-                <Txt>{"[placeholder: LinkedIn URL]"}</Txt>
-              </span>
             )}
           </div>
         </BottomZone>

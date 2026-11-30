@@ -15,33 +15,33 @@ import { getProject, sceneLabels } from "@/data/content";
 
 const INDEX = stationIndex("agents");
 
-/** QAgent: a test report that flies in and gets checked; three rows, the middle one fails. */
+/** Report review: a test report that flies in and gets checked; three rows, the middle one fails. */
 const REPORT_POS: [number, number, number] = [-4.4, -0.3, 0.6];
 const REPORT_FROM: [number, number, number] = [-8, 3, 1.5];
 const CHECK_ROWS = [0.28, 0, -0.28];
 const FAIL_ROW = 1;
 /** Seconds: fly in → three checks light up → reply flies out with "View report" → reset. */
-const QAGENT_CYCLE = 6.5;
+const REVIEW_CYCLE = 6.5;
 const CHECK_AT = [1.4, 1.9, 2.4];
 const REPLY = { start: 3.0, end: 4.6 };
 
-/** Compliance: a small table that receives a new field. */
+/** Field request: a small table that receives a new field. */
 const TABLE_POS: [number, number, number] = [4.3, -0.6, 0.6];
 const ROWS = 4;
-const COMPLIANCE_CYCLE = 6;
+const FIELDS_CYCLE = 6;
 
 /**
  * 06 — The Agents. An "AI brain": two clusters of thinking nodes, one per agent, joined by a bridge.
- *  - QAgent (left): a test report flies in, its checks light up (pass / fail), and the reply
+ *  - Report review (left): a test report flies in, its checks light up (pass / fail), and the reply
  *    envelope flies back out with a small "View report" button.
- *  - Compliance (right): an envelope flies in and a new field row slides into a table.
+ *  - Field request (right): an envelope flies in and a new field row slides into a table.
  * Hover (desktop) or tap (touch) a cluster to highlight it and its connections.
  */
 export function AgentsStation() {
   const { palette, glow } = useScene();
   const graph = useMemo(() => buildAgentGraph(), []);
   const nodes = useRef<InstancedMesh>(null);
-  const lines = useRef<Record<ClusterId | "bridge", LineBasicMaterial | null>>({ qagent: null, compliance: null, bridge: null });
+  const lines = useRef<Record<ClusterId | "bridge", LineBasicMaterial | null>>({ review: null, fields: null, bridge: null });
   const report = useRef<Group>(null);
   const checks = useRef<(MeshBasicMaterial | null)[]>([]);
   const reply = useRef<Group>(null);
@@ -53,14 +53,14 @@ export function AgentsStation() {
   const focus = useRef<{ target: ClusterId | null; manual: ClusterId | null; level: Record<ClusterId, number> }>({
     target: null,
     manual: null,
-    level: { qagent: 0, compliance: 0 },
+    level: { review: 0, fields: 0 },
   });
   const scratch = useRef({ dummy: new Object3D(), color: new Color() });
   const scrub = useRef({ value: 0 });
   const count = graph.cluster.length;
 
   const base = useMemo<Record<ClusterId | "bridge", Color>>(
-    () => ({ qagent: palette.color.gold, compliance: palette.color["accent-2"], bridge: palette.color.accent }),
+    () => ({ review: palette.color.gold, fields: palette.color["accent-2"], bridge: palette.color.accent }),
     [palette],
   );
 
@@ -86,12 +86,12 @@ export function AgentsStation() {
     if (sp !== null) {
       // Mobile stage: the clusters light up in turn with the scroll; a tap pins one.
       if (weight < 0.5) f.manual = null;
-      f.target = f.manual ?? (sp < 0.5 ? "qagent" : "compliance");
+      f.target = f.manual ?? (sp < 0.5 ? "review" : "fields");
     }
-    (["qagent", "compliance"] as ClusterId[]).forEach((id) => {
+    (["review", "fields"] as ClusterId[]).forEach((id) => {
       f.level[id] = MathUtils.damp(f.level[id], f.target === id ? 1 : 0, 5, delta);
     });
-    const anyFocus = Math.max(f.level.qagent, f.level.compliance);
+    const anyFocus = Math.max(f.level.review, f.level.fields);
 
     // Nodes "think": each pulses on its own phase. Focused cluster brightens, others dim.
     const mesh = nodes.current;
@@ -114,18 +114,18 @@ export function AgentsStation() {
       material.opacity = (0.28 + lit * 0.55) * (1 - (anyFocus - lit) * 0.5);
     });
 
-    // QAgent: report flies in → checks light up one by one → reply envelope (with its
+    // Report review: report flies in → checks light up one by one → reply envelope (with its
     // "View report" button) flies back out → reset. Mobile: scrubbed in the first half.
-    const q = sp !== null ? MathUtils.clamp(sp / 0.45, 0, 1) * (QAGENT_CYCLE - 1.2) : weight > 0.5 ? time % QAGENT_CYCLE : 0;
+    const q = sp !== null ? MathUtils.clamp(sp / 0.45, 0, 1) * (REVIEW_CYCLE - 1.2) : weight > 0.5 ? time % REVIEW_CYCLE : 0;
     const arrive = MathUtils.smootherstep(q, 0, 1.2);
     if (report.current) {
-      report.current.visible = q > 0.02 && q < QAGENT_CYCLE - 0.05;
+      report.current.visible = q > 0.02 && q < REVIEW_CYCLE - 0.05;
       report.current.position.set(
         MathUtils.lerp(REPORT_FROM[0], REPORT_POS[0], arrive),
         MathUtils.lerp(REPORT_FROM[1], REPORT_POS[1], arrive),
         MathUtils.lerp(REPORT_FROM[2], REPORT_POS[2], arrive),
       );
-      report.current.scale.setScalar((0.6 + arrive * 0.4) * (1 - MathUtils.smoothstep(q, QAGENT_CYCLE - 0.7, QAGENT_CYCLE)));
+      report.current.scale.setScalar((0.6 + arrive * 0.4) * (1 - MathUtils.smoothstep(q, REVIEW_CYCLE - 0.7, REVIEW_CYCLE)));
     }
     CHECK_AT.forEach((at, i) => {
       const material = checks.current[i];
@@ -135,7 +135,7 @@ export function AgentsStation() {
     });
     // The reply leaves the cluster on an arc and speeds up as it flies away.
     const out = MathUtils.clamp((q - REPLY.start) / (REPLY.end - REPLY.start), 0, 1);
-    const [cx, cy, cz] = CLUSTER_CENTERS.qagent;
+    const [cx, cy, cz] = CLUSTER_CENTERS.review;
     const ex = cx + (REPORT_FROM[0] + 1 - cx) * out * out;
     const ey = cy + (REPORT_FROM[1] - 0.4 - cy) * out * out + Math.sin(out * Math.PI) * 0.6;
     const ez = cz + (REPORT_FROM[2] - cz) * out * out;
@@ -149,18 +149,18 @@ export function AgentsStation() {
       replyLabel.current.material.opacity = flying ? Math.min(1, out * 6) * (1 - MathUtils.smoothstep(out, 0.8, 1)) : 0;
     }
 
-    // Compliance: envelope flies in → new field row slides into the table → holds → resets.
-    // Mobile: the compliance story (email in → new field) is scrubbed in the second half.
+    // Field request: envelope flies in → new field row slides into the table → holds → resets.
+    // Mobile: the fields story (email in → new field) is scrubbed in the second half.
     const t =
-      sp !== null ? MathUtils.clamp((sp - 0.45) / 0.5, 0, 1) * (COMPLIANCE_CYCLE - 0.8) : weight > 0.5 ? time % COMPLIANCE_CYCLE : 0;
+      sp !== null ? MathUtils.clamp((sp - 0.45) / 0.5, 0, 1) * (FIELDS_CYCLE - 0.8) : weight > 0.5 ? time % FIELDS_CYCLE : 0;
     const fly = MathUtils.clamp(t / 1.4, 0, 1);
-    const [qx, qy, qz] = CLUSTER_CENTERS.compliance;
+    const [qx, qy, qz] = CLUSTER_CENTERS.fields;
     if (envelope.current) {
       envelope.current.visible = fly > 0 && fly < 1;
       envelope.current.position.set(7.5 + (qx - 7.5) * fly, 3 + (qy - 3) * fly, 1.5 + (qz - 1.5) * fly);
       envelope.current.scale.setScalar(1 - fly * 0.5);
     }
-    const slide = MathUtils.smoothstep(t, 1.7, 2.6) * (1 - MathUtils.smoothstep(t, COMPLIANCE_CYCLE - 0.6, COMPLIANCE_CYCLE));
+    const slide = MathUtils.smoothstep(t, 1.7, 2.6) * (1 - MathUtils.smoothstep(t, FIELDS_CYCLE - 0.6, FIELDS_CYCLE));
     if (newRow.current) {
       newRow.current.position.x = TABLE_POS[0] + (1 - slide) * 2.2;
       newRow.current.visible = slide > 0.01;
@@ -183,7 +183,7 @@ export function AgentsStation() {
     },
   });
 
-  const titles = { qagent: getProject("qagent")?.title ?? "", compliance: getProject("compliance-agent")?.title ?? "" };
+  const titles = { review: getProject("report-review-agent")?.title ?? "", fields: getProject("email-to-database-agent")?.title ?? "" };
 
   return (
     <Station ref={ref} id="agents">
@@ -225,7 +225,7 @@ export function AgentsStation() {
         </group>
       ))}
 
-      {/* QAgent: the test report (page, title line, three rows with a check mark each) and the reply. */}
+      {/* Report review: the test report (page, title line, three rows with a check mark each) and the reply. */}
       <group ref={report} position={REPORT_FROM} visible={false}>
         <RoundedBox args={[1.05, 1.35, 0.05]} radius={0.04} smoothness={2}>
           <meshStandardMaterial color={palette.color.surface} emissive={palette.color.gold} emissiveIntensity={0.18} toneMapped={false} />
@@ -262,7 +262,7 @@ export function AgentsStation() {
         opacity={0}
       />
 
-      {/* Compliance: the table that receives a new field. */}
+      {/* Field request: the table that receives a new field. */}
       <group position={TABLE_POS}>
         {Array.from({ length: ROWS }, (_, r) => (
           <RoundedBox key={r} args={[1.5, 0.12, 0.9]} radius={0.03} smoothness={2} position={[0, r * 0.2, 0]}>

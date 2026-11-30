@@ -4,7 +4,7 @@ import { Cursor } from "@/components/ui/Cursor";
 import { Footer } from "@/components/ui/Footer";
 import { Header } from "@/components/ui/Header";
 import { Providers } from "@/components/ui/Providers";
-import { profile } from "@/data/content";
+import { contact, profile } from "@/data/content";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, THEME_COLOR } from "@/lib/site";
 import "./globals.css";
 
@@ -25,6 +25,16 @@ export const metadata: Metadata = {
     url: "/",
   },
   twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
+};
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: profile.name,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  ...(contact.email && { email: contact.email }),
+  ...(contact.linkedin && { sameAs: [contact.linkedin] }),
 };
 
 export const viewport: Viewport = {
@@ -51,6 +61,8 @@ export default function RootLayout({
           >
             Skip to content
           </a>
+          {/* Structured data: the company as a schema.org Organization (escaped per the Next JSON-LD guide). */}
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
           <Header />
           <main id="main">{children}</main>
           <Footer />

@@ -5,7 +5,7 @@ import { TechChips } from "@/components/ui/TechChips";
 import { Txt } from "@/components/ui/Txt";
 import type { Project } from "@/data/content";
 
-/** Single-project highlight inside a chapter panel (LocalPilot, Snowflake, Staleness). */
+/** Single-project highlight inside a chapter panel (marketing dashboard, data platform, freshness agent). */
 export function ProjectSpotlight({ project, children }: { project: Project; children?: React.ReactNode }) {
   return (
     <div className="mt-8 border-t border-border pt-8">

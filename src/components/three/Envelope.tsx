@@ -13,7 +13,7 @@ interface EnvelopeProps {
 }
 
 /**
- * Small glowing envelope: the "email" in the stations (stale alert, compliance request).
+ * Small glowing envelope: the "email" in the stations (stale alert, field request).
  * Light card body with a glowing V-flap, so it reads as mail even when tiny.
  */
 export function Envelope({ ref, size = 0.7 }: EnvelopeProps) {

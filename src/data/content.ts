@@ -5,8 +5,9 @@
  *   [placeholder: …]  information that is still missing
  *   [confirm: …]      needs the owner's confirmation
  *
- * Rules: never name the employer ("a large real estate firm"), no internal DB/schema/table
- * names, dates only where the owner gave them, no education section, times in IST.
+ * Company showcase, written as "we" (a studio talking to a potential client). No invented
+ * facts: no client counts, years, testimonials, awards or numbers we don't have. Automation
+ * projects never name a client, company or internal system.
  */
 
 /* ------------------------------------------------------------------ types */
@@ -23,7 +24,7 @@ export type ChapterId =
   | "builder"
   | "contact";
 
-export type ProjectStatus = "in-production" | "freelance-live" | "in-development" | "portfolio";
+export type ProjectStatus = "client" | "product" | "concept" | "automation";
 export type ProjectGroup = "agents" | "data" | "product" | "web";
 
 export interface Chapter {
@@ -56,7 +57,7 @@ export interface Outcome {
 }
 
 export interface Media {
-  /** Internal firm tools use diagrams; client sites use screenshots. */
+  /** Automation solutions use diagrams; websites and products use screenshots. */
   kind: "screenshot" | "diagram";
   /**
    * Expected file under /public. The site checks it exists (same name as .png, .webp or .jpg
@@ -75,7 +76,7 @@ export interface CaseStudy {
   built: string[];
   features: string[];
   flow: FlowStep[];
-  role: string;
+  /** "What it means for the client". */
   results: Outcome[];
   /** Only for in-progress products: keeps "Built" and "In progress" clearly separate. */
   progress?: { built: string[]; inProgress: string[] };
@@ -97,7 +98,7 @@ export interface Project {
   status: ProjectStatus;
   /** Only where the owner provided one, e.g. "Oct 2026". */
   date?: string;
-  /** Short context line shown on cards, e.g. "Freelance client". */
+  /** Short context line shown on cards, e.g. "IT services company". */
   context: string;
   tagline: string;
   summary: string;
@@ -131,34 +132,40 @@ export interface ExperienceItem {
 }
 
 export interface Contact {
-  email: string;
   /** null = not provided yet; rendered as a highlighted placeholder. */
-  github: string | null;
+  email: string | null;
+  /** Optional extras: hidden while null. */
+  phone: string | null;
   linkedin: string | null;
 }
 
-/* ---------------------------------------------------------------- profile */
+/* ---------------------------------------------------------------- company */
+
+/** Fill these in once; every page, title, footer, OG image and the JSON-LD read them. */
+const COMPANY = "[COMPANY NAME]";
+const SHORT_NAME = "[short name]";
 
 export const profile = {
-  name: "Yogesh Gangarde",
-  role: "Full-Stack Developer",
-  focus: "Websites · Automations · Data platforms · AI agents",
-  headline: "I build full-stack websites, automations and AI agents.",
-  headlineAccent: "AI agents.",
-  intro: [
-    "Full-stack developer at a large real estate firm, building web apps, workflow automations, Snowflake data platforms and AI agents — plus business websites for freelance clients.",
-  ],
+  name: COMPANY,
+  /** Logo text in the header, the mobile chrome and the social card (followed by an accent "*"). */
+  wordmark: SHORT_NAME,
+  /** Site title: "<company> — Websites, automation & AI". */
+  siteName: COMPANY,
+  role: "Websites, automation & AI",
+  /** The tagline. */
+  focus: "Websites, automation and AI that make businesses look sharp and run faster.",
+  headline: "We build websites, automations and AI agents that work as hard as you do.",
+  headlineAccent: "work as hard as you do.",
+  intro: ["From stunning 3D websites like this one to automations that remove hours of manual work."],
   /** Used for SEO descriptions and the Classic View summary. */
-  summary:
-    "Full-stack developer building websites, workflow automations, Snowflake data platforms and AI agents — at a large real estate firm and for freelance clients.",
-  currently: "Full-Stack Developer at a large real estate firm",
+  summary: `${COMPANY} builds websites, automations and AI agents: 3D and business websites that win trust, and automation that removes manual work.`,
   stackHighlights: ["React / Next.js", "Node.js / Express", ".NET / C#", "Python", "Snowflake", "OpenAI API"],
 } as const;
 
 export const contact: Contact = {
-  email: "yogeshgangarde12@gmail.com",
-  github: null, // [placeholder: GitHub URL]
-  linkedin: null, // [placeholder: LinkedIn URL]
+  email: null, // [placeholder: business email]
+  phone: null, // optional: WhatsApp / phone, e.g. "+91 …"
+  linkedin: null, // optional: LinkedIn company page URL
 };
 
 /* --------------------------------------------------------------- chapters */
@@ -180,90 +187,86 @@ export const chapters: Chapter[] = [
     accent: profile.headlineAccent,
     intro: profile.intro[0],
     inRail: true,
-    beats: ["Websites, automations and AI agents.","From websites, through Snowflake pipelines, to AI agents.","Scroll to follow the data."],
+    beats: ["Websites, automations and AI agents.", "From 3D websites to automations that remove manual work.", "Scroll to follow the data."],
   },
   {
     id: "websites",
     number: "02",
     name: "Where Data Is Born",
-    heading: "Where data is born",
-    accent: "born",
-    intro:
-      "Every pipeline starts with a product people use. These are websites and web systems I designed and built for clients — plus one portfolio project.",
+    heading: "Websites that win trust.",
+    accent: "win trust.",
+    intro: "Fast, clear websites that make a business look as good as it is — and turn visitors into enquiries.",
     inRail: true,
   },
   {
     id: "cockpit",
     number: "03",
     name: "The Cockpit",
-    heading: "One cockpit, many businesses",
-    accent: "many businesses",
+    heading: "Products we build.",
+    accent: "we build.",
     intro:
-      "LocalPilot is a portfolio project I'm building: one dashboard for managing many local businesses' Google Business Profiles, with AI features on the way.",
+      "LocalPilot is our own product: one dashboard for managing many local businesses' Google Business Profiles, with AI features on the way.",
     inRail: true,
-    beats: ["One dashboard for many Google Business Profiles.","Built: profile checks, updates and posts per business.","In progress: AI captions and images."],
+    beats: ["One dashboard for many Google Business Profiles.", "Built: profile checks, updates and posts per business.", "In progress: AI captions and images."],
   },
   {
     id: "pipeline",
     number: "04",
     name: "The Pipeline & Warehouse",
-    heading: "From scattered sources to one source of truth",
-    accent: "one source of truth",
-    intro:
-      "Operational databases, a MongoDB collection and ad-spend feeds flow into Snowflake, where dynamic tables keep curated data up to date automatically.",
+    heading: "Data that refreshes itself.",
+    accent: "refreshes itself.",
+    intro: "We connect your databases and feeds into one data platform whose reporting tables keep themselves up to date.",
     inRail: true,
-    beats: ["MySQL, MongoDB and ad-spend feeds.","Python sync scripts load the raw layer.","Dynamic tables keep curated data fresh."],
+    beats: ["Databases, apps and ad-spend feeds.", "Pipelines load everything into one place.", "Tables that refresh on their own."],
   },
   {
     id: "watchtower",
     number: "05",
     name: "The Watchtower",
-    heading: "A watchtower for stale data",
-    accent: "stale data",
-    intro:
-      "An agent that checks every table's freshness, emails the team when data falls behind and points to the likely cause.",
+    heading: "Data you can trust, every morning.",
+    accent: "every morning.",
+    intro: "An agent checks every table each day, alerts your team when data falls behind and points to the likely cause.",
     inRail: true,
-    beats: ["Scans every table, every day.","Stale over 24h? Email sent.","Cause diagnosed with Snowflake Cortex."],
+    beats: ["Every table, checked every day.", "Older than 24 hours? Alert sent.", "The likely cause, suggested by AI."],
   },
   {
     id: "agents",
     number: "06",
     name: "The Agents",
-    heading: "Agents that do the busywork",
-    accent: "busywork",
-    intro:
-      "Two agents that take over manual work: QAgent analyses test reports and emails the result, and the Compliance Agent adds new database fields from a single email.",
+    heading: "AI agents that do the busywork.",
+    accent: "busywork.",
+    intro: "Agents that read requests, check reports and reply by email — so your team stops doing it by hand.",
     inRail: true,
-    beats: ["QAgent: test reports analysed, result emailed.","Compliance fields, added by one email.","Tap a cluster to focus it."],
+    beats: ["Test reports reviewed, outcome emailed.", "New database fields, added by one email.", "Tap a cluster to focus it."],
   },
   {
     id: "impact",
     number: "07",
     name: "The Impact",
-    heading: "What changed",
-    accent: "changed",
-    intro: "Before and after, in production.",
+    heading: "What changes for your team.",
+    accent: "your team.",
+    intro: "Before and after, for the people who use what we build.",
     inRail: true,
   },
   {
     id: "builder",
     number: "08",
-    name: "The Builder",
-    heading: "The toolkit behind the journey",
-    accent: "toolkit",
-    intro: "Skills across the stack, and where I've put them to work.",
+    name: "What We Do",
+    heading: "What we do",
+    accent: "we do",
+    intro: "From the first idea to the system that runs your business.",
     inRail: true,
-    beats: ["Frontend: React, Next.js, Tailwind CSS.","Backend: Node.js, Express, .NET, Python.","Data & AI: Snowflake, SQL, OpenAI API, Zapier."],
+    beats: ["3D & animated websites, business websites.", "Web applications and workflow automation.", "AI agents and data platforms."],
   },
   {
     id: "contact",
     number: "09",
     name: "Your Turn",
-    heading: "Your data could be next.",
-    accent: "next.",
-    intro: "Have an app to build, a pipeline to tame or a process to automate? Let's talk.",
+    heading: "Let's build your next website.",
+    accent: "next website.",
+    intro: "Tell us what you need — we'll reply with ideas and a plan.",
     inRail: true,
-    beats: ["An app to build?","A pipeline to tame?","A process to automate? Let's talk."],
+    beats: ["A website to build?", "A process to automate?", "Tell us — we'll reply with a plan."],
   },
 ];
 
@@ -273,14 +276,14 @@ export const railChapters = chapters.filter((chapter) => chapter.inRail);
 /* ------------------------------------------------------------------- boot */
 
 export const boot = {
-  lines: ["> initializing pipeline…", "> loading projects… ok", "> connecting to Yogesh Gangarde… ok", "> system ready"],
+  lines: [`> connecting to ${COMPANY}… ok`, "> loading projects… ok", "> system ready"],
   startLabel: "Start the journey",
   skipLabel: "Skip to projects",
   /** Listed by `help`, in this order. */
   commands: [
-    { name: "about", description: "Who I am" },
-    { name: "projects", description: "Jump to my projects" },
-    { name: "agents", description: "AI agents I built" },
+    { name: "about", description: "Who we are" },
+    { name: "projects", description: "Our work" },
+    { name: "agents", description: "AI agents we build" },
     { name: "contact", description: "Get in touch" },
     { name: "classic", description: "Open the classic (no 3D) view" },
     { name: "sudo hire", description: "You know what this does ;)" },
@@ -293,7 +296,7 @@ export const boot = {
     helpPrompt: "Enter any option below:",
     inputLabel: "Terminal command",
     notFound: "command not found: {cmd} — type help to see available options",
-    sudoHire: "[sudo] permission granted. routing you to contact…",
+    sudoHire: "Let's build something together.",
     navigating: "routing…",
   },
 } as const;
@@ -320,7 +323,7 @@ export const coreText = {
   scrollHint: "Scroll to continue",
   readCaseStudy: "Read case study",
   dragHint: "Drag the core",
-  cockpitHeading: ["One dashboard,", "many businesses"],
+  cockpitHeading: ["Products", "we build."],
   built: "Built",
   inProgress: "In progress",
   /** Satellites per website (details are the projects' own feature lines, shortened). */
@@ -330,57 +333,99 @@ export const coreText = {
       { label: "8 sectors", detail: "Eight sector pages, from apartments to irrigation & agriculture." },
       { label: "Enquiry form", detail: "Contact form with an “area of interest” dropdown." },
     ],
-    "masstech-business-solutions": [
-      { label: "Careers system", detail: "Candidates submit their profile and résumé through a careers form." },
-      { label: "Auto emails", detail: "A confirmation to every applicant, and an email to HR with the résumé attached." },
+    "corporate-website-hiring-system": [
+      { label: "Careers system", detail: "Candidates submit their profile and CV through a careers form." },
+      { label: "Auto emails", detail: "A confirmation to every applicant, and an email to HR with the CV attached." },
       { label: "Excel export", detail: "Admin dashboard listing all applicants, with filters and one-click export to Excel." },
     ],
-    elitenex: [
+    "course-admissions-website": [
       { label: "Course listing", detail: "Every course listed with its key details." },
       { label: "Syllabus leads", detail: "Students share their contact details before the syllabus PDF is delivered." },
-      { label: "Chatbot", detail: "Rule-based chatbot that answers common student questions." },
+      { label: "Chatbot", detail: "A chatbot that answers common questions." },
     ],
   } as Record<string, Satellite[]>,
   /** Four of the stack highlights, floating around the orb. */
   sparkSatellites: ["React / Next.js", "Python", "Snowflake", "OpenAI API"],
   /** LocalPilot, short: Built vs In progress (full lists in the case study). */
-  localpilotBuilt: [
+  dashboardBuilt: [
     "Next.js + Supabase platform",
     "Multi-business dashboard",
     "Profile checks & updates",
     "Post writing",
     "Approval step [confirm: built or in progress]",
   ],
-  localpilotInProgress: ["AI captions & images (OpenAI API)", "Rotating topics & styles"],
+  dashboardInProgress: ["AI captions & images (OpenAI API)", "Rotating topics & styles"],
   pipelineHeading: ["Data that", "refreshes itself."],
-  pipelineSources: ["MySQL", "MongoDB", "Ad spend"],
+  pipelineSources: ["Databases", "Apps", "Ad spend"],
   pipelineFlow: ["Sources", "Raw → Curated"],
-  watchtowerDaily: ["Checks freshness", "daily."],
-  watchtowerStale: ["Stale over 24h?", "Email sent."],
-  watchtowerCause: ["Cause diagnosed", "with AI."],
+  watchtowerDaily: ["Checks freshness", "every morning."],
+  watchtowerStale: ["Older than 24h?", "Alert sent."],
+  watchtowerCause: ["Likely cause", "suggested by AI."],
   freshness: ["Fresh < 24h", "Stale > 24h"],
   /** Agent clusters: tap targets that focus one cluster of the network. */
-  clusters: ["QAgent", "Compliance"],
+  clusters: ["Reports", "Fields"],
   clusterHint: "Tap a cluster to focus it",
   /** Impact, first beat: the before in outline (struck through), the after huge in the gradient. */
-  impactCompliance: { label: "Compliance fields", before: "Many people", beforeNote: "+ a developer", after: "One email", note: "No developer, no back-and-forth." },
-  builderHeading: "The toolkit",
+  impactFields: { label: "New database fields", before: "Many people", beforeNote: "+ a developer", after: "One email", note: "No developer, no back-and-forth." },
+  builderHeading: "What we do",
+  builderAccent: "we do",
+  /** The Builder's work beats: "How we work", in three steps (the full five are on desktop and in the Classic View). */
+  workBeats: [
+    { label: "How we work", title: "Discover → Design", line: "We learn your business, then plan and design the experience." },
+    { label: "How we work", title: "Build → Launch", line: "We build it properly, test everything and take it live." },
+    { label: "How we work", title: "Support", line: "We stay on hand for updates, fixes and the next idea." },
+  ],
   spinHint: "Drag to spin",
   contactRing: "Let's build something",
-  links: { email: "Email", github: "GitHub", linkedin: "LinkedIn" },
+  links: { email: "Email us", phone: "WhatsApp", linkedin: "LinkedIn" },
 } as const;
 
 export const notFoundText = {
   label: "404 — signal lost",
   heading: "This packet got lost.",
   body: "It left the pipeline and never arrived. The page you're looking for doesn't exist or has moved.",
-  home: "Reconnect to the journey",
+  home: "Back to our work",
   classic: "Classic view",
 } as const;
 
 export const uiText = {
   cursor: { open: "Open", drag: "Drag" },
-  caseStudy: { close: "Close case study", swipeHint: "Swipe down to close", backToJourney: "Back to the journey" },
+  caseStudy: {
+    close: "Close case study",
+    swipeHint: "Swipe down to close",
+    backToJourney: "Back to the journey",
+    sections: {
+      overview: "Overview",
+      challenge: "The challenge",
+      built: "What we built",
+      progress: "Built vs in progress",
+      features: "Key features",
+      how: "How it works",
+      tech: "Tech",
+      outcome: "What it means for the client",
+      status: "Status",
+      links: "Links",
+      diagram: "Diagram",
+      screenshots: "Screenshots",
+    },
+  },
+  header: { cta: "Start a project" },
+  /** Section labels for the services and process blocks (journey + Classic View). */
+  sections: {
+    services: { label: "Services", title: "What we do", accent: "we do" },
+    process: { label: "Process", title: "How we work", accent: "we work" },
+    work: {
+      label: "Work",
+      title: "Selected work",
+      intro: "Every project opens a full case study: the challenge, what we built, how it works and what it means for the client.",
+      groups: {
+        automation: { title: "Automation & AI", description: "Agents and data platforms that remove manual work." },
+        web: { title: "Websites & products", description: "Client websites, a concept and our own product." },
+      },
+    },
+  },
+  /** Classic View summary terms. */
+  facts: { focus: "What we do", results: "Outcomes", stack: "Stack" },
 } as const;
 
 /* ---------------------------------------------------------- 3D scene text */
@@ -396,14 +441,11 @@ export const sceneLabels = {
 /* --------------------------------------------------------------- statuses */
 
 export const statusLabels: Record<ProjectStatus, string> = {
-  "in-production": "In production",
-  "freelance-live": "Freelance · Live",
-  "in-development": "In development",
-  portfolio: "Portfolio project",
+  client: "Client project",
+  product: "Our product — in development",
+  concept: "Concept project",
+  automation: "Automation solution",
 };
-
-const FIRM = "Built at a large real estate firm";
-const FIRM_ROLE = "Designed and built as a Full-Stack Developer at a large real estate firm.";
 
 /* --------------------------------------------------------------- projects */
 
@@ -414,9 +456,9 @@ export const projects: Project[] = [
     title: "OVI IoT Solutions",
     group: "web",
     chapter: "websites",
-    status: "freelance-live",
+    status: "client",
     date: "Oct 2026",
-    context: "Freelance client",
+    context: "Client website",
     tagline: "Business website for a leading end-to-end IoT solutions company.",
     summary:
       "A multi-page site presenting LoRaWAN and NB-IoT solutions for cities, utilities and industrial operators — 7 solution pages, 8 sector pages and dedicated service pages.",
@@ -425,7 +467,7 @@ export const projects: Project[] = [
     links: { live: "https://ovi-iot-solutions.vercel.app/" },
     caseStudy: {
       overview:
-        "OVI IoT Solutions provides end-to-end IoT solutions on LoRaWAN and NB-IoT connectivity for cities, utilities and industrial operators. I designed and built their business website as a freelance project.",
+        "OVI IoT Solutions provides end-to-end IoT solutions on LoRaWAN and NB-IoT connectivity for cities, utilities and industrial operators. We designed and built their business website.",
       problem: [
         "OVI covers a wide range of solutions, sectors and services. The website had to present all of it clearly, so every kind of visitor — a municipality, a utility, an industrial operator — can quickly find what is relevant to them.",
       ],
@@ -448,7 +490,6 @@ export const projects: Project[] = [
         { title: "Understand", detail: "The solution architecture section shows how data moves from devices to applications." },
         { title: "Enquire", detail: "The contact form captures their area of interest along with the enquiry." },
       ],
-      role: "Designed and built the full website as a freelance project.",
       results: [
         { label: "Solution pages", after: "7" },
         { label: "Sector pages", after: "8" },
@@ -462,97 +503,94 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "masstech-business-solutions",
-    title: "Masstech Business Solutions",
+    slug: "corporate-website-hiring-system",
+    title: "Corporate Website & Hiring System",
     group: "web",
     chapter: "websites",
-    status: "freelance-live",
-    date: "Apr 2026",
-    context: "Freelance client",
-    tagline: "Corporate website with a working careers system that automates the hiring inbox.",
+    status: "client",
+    context: "IT services company",
+    tagline: "A corporate website that also runs the hiring inbox.",
     summary:
-      "Corporate website for an IT solutions provider. Beyond showcasing their services, it runs a careers system: automatic emails to applicants and HR, and an admin dashboard with filters and Excel export.",
-    tech: ["Custom CSS", "JavaScript", "PHP", "SMTP email"],
+      "A corporate website for an IT services company, with a careers system that emails applicants and HR automatically and gives HR one dashboard with filters and Excel export.",
+    tech: ["Custom CSS", "JavaScript", "PHP", "SMTP"],
     highlights: [
-      "Service pages for each offering",
-      "Careers form with résumé upload",
+      "Service pages",
+      "Careers form with CV upload",
       "Automatic emails to the applicant and to HR",
       "Admin dashboard with filters and Excel export",
     ],
-    links: { live: "https://masstechbusiness.com/" },
+    links: {},
     caseStudy: {
       overview:
-        "Corporate website for Masstech Business Solutions, an IT solutions provider offering application development, database management, mobility solutions, IT consulting & outsourcing, and Microsoft SharePoint & Dynamics. Beyond showcasing their services, I built a working careers system that automates their hiring inbox.",
+        "A corporate website for an IT services company, plus a working careers system that takes the manual work out of hiring.",
       problem: [
-        "Masstech needed a corporate website to present its services, and a way to handle job applications without sorting through the hiring inbox by hand.",
+        "The company needed a professional website for its services — and a way to handle job applications without sorting through the hiring inbox by hand.",
       ],
       built: [
-        "A corporate website with a page presenting each of Masstech's offerings.",
-        "A careers system: candidates submit their profile and résumé; the system emails a confirmation to the applicant and emails HR with the résumé attached.",
-        "A login-protected admin dashboard that lists every applicant with their details, with filters and one-click export to Excel for the HR team.",
+        "A corporate website with a page for each service.",
+        "A careers system: candidates submit their profile and CV; the applicant gets a confirmation email and HR gets an email with the CV attached.",
+        "A login-protected admin dashboard listing every applicant, with filters and one-click export to Excel.",
       ],
       features: [
-        "Service pages presenting each of their offerings",
-        "Careers form where candidates submit their profile and résumé",
+        "Service pages",
+        "Careers form where candidates submit their profile and CV",
         "Automatic confirmation email to every applicant",
-        "Automatic email to HR with the candidate's résumé attached",
+        "Automatic email to HR with the CV attached",
         "Admin dashboard listing all applicants with their details",
-        "Filters and one-click export to Excel for the HR team",
+        "Filters and one-click export to Excel",
       ],
       flow: [
-        { title: "Apply", detail: "A candidate fills in their profile and uploads a résumé on the careers page." },
-        { title: "Store", detail: "A PHP backend saves the application and résumé on the cPanel hosting." },
-        { title: "Notify", detail: "PHP SMTP sends a confirmation to the candidate and an email to HR with the résumé attached." },
-        { title: "Review", detail: "Admins log in to the dashboard, filter applicants and export the list to Excel." },
+        { title: "Apply", detail: "A candidate fills in their profile and uploads a CV on the careers page." },
+        { title: "Store", detail: "A PHP backend saves the application and the CV." },
+        { title: "Notify", detail: "SMTP sends a confirmation to the candidate and an email to HR with the CV attached." },
+        { title: "Review", detail: "HR logs in to the dashboard, filters applicants and exports the list to Excel." },
       ],
-      role: "Built the website and the careers system as a freelance project.",
       results: [
-        { label: "Applicants", after: "One dashboard", note: "With filters and Excel export" },
-        { label: "Emails", after: "Automatic", note: "Candidate confirmation + HR copy with résumé" },
-        { label: "Status", after: "Live", note: "[placeholder: any client feedback or results]" },
+        { label: "Applications", after: "One dashboard", note: "Every applicant in one place, ready to filter and export" },
+        { label: "Emails", after: "Automatic", note: "Applicants and HR hear back without anyone typing" },
+        { label: "First impression", after: "Professional", note: "A website that presents every service clearly" },
       ],
       media: [
-        { kind: "screenshot", src: "/images/projects/masstech-business-solutions/hero.png", alt: "Masstech home page", caption: "Home page" },
-        { kind: "screenshot", src: "/images/projects/masstech-business-solutions/careers.png", alt: "Masstech careers application form", caption: "Careers form" },
-        { kind: "screenshot", src: "/images/projects/masstech-business-solutions/admin.png", alt: "Masstech admin applicant dashboard", caption: "Admin dashboard" },
+        { kind: "screenshot", src: "/images/projects/corporate-website-hiring-system/hero.png", alt: "Corporate website home page", caption: "Home page" },
+        { kind: "screenshot", src: "/images/projects/corporate-website-hiring-system/careers.png", alt: "Careers application form", caption: "Careers form" },
+        { kind: "screenshot", src: "/images/projects/corporate-website-hiring-system/admin.png", alt: "Admin applicant dashboard", caption: "Admin dashboard" },
       ],
     },
   },
   {
-    slug: "elitenex",
-    title: "Elitenex",
+    slug: "course-admissions-website",
+    title: "Course & Admissions Website",
     group: "web",
     chapter: "websites",
-    status: "portfolio",
-    date: "Jan 2026",
-    context: "Ed-tech course website",
-    tagline: "Course-showcase website that turns visitors into leads, with a built-in chatbot.",
+    status: "concept",
+    context: "Education concept",
+    tagline: "A course website that turns visitors into leads and answers their questions.",
     summary:
-      "Course-showcase website for an ed-tech brand. Students browse the courses, download a detailed syllabus after sharing their contact details, and get instant answers from a built-in chatbot.",
+      "Students browse the courses, download a detailed syllabus after sharing their contact details, and get instant answers from a chatbot.",
     tech: ["HTML", "CSS", "JavaScript"],
     highlights: [
       "Course listing with key details",
       "Syllabus download with lead capture",
-      "Rule-based chatbot for student questions",
+      "Chatbot for common questions",
       "Glassmorphism UI, fully responsive",
     ],
-    links: { comingSoon: true },
+    links: {},
     caseStudy: {
       overview:
-        "Course-showcase website for an ed-tech brand. Students can browse the available courses, download a detailed syllabus after sharing their contact details — turning visitors into leads — and get instant answers from a built-in chatbot.",
+        "A course and admissions website concept: students browse the courses, download a detailed syllabus after sharing their contact details, and get instant answers from a chatbot.",
       problem: [
-        "A course website needs to turn interested students into leads, while answering the questions they ask most often.",
+        "A course website has to turn interested students into leads — while answering the questions they ask again and again.",
       ],
       built: [
         "A course listing with the key details of each course.",
         "A “Download syllabus” flow: the student shares their contact details first, then receives the syllabus PDF.",
-        "A rule-based chatbot that answers common student questions.",
+        "A chatbot that answers common questions.",
         "A glassmorphism UI with smooth scrolling and a fully responsive layout.",
       ],
       features: [
         "Course listing with key details for each course",
         "“Download syllabus” with lead capture before the PDF is delivered",
-        "Rule-based chatbot for common student questions",
+        "Chatbot for common questions",
         "Glassmorphism UI with smooth scrolling",
         "Fully responsive layout",
       ],
@@ -562,14 +600,13 @@ export const projects: Project[] = [
         { title: "Share details", detail: "They enter their contact details (lead capture)." },
         { title: "Receive", detail: "The syllabus PDF is delivered." },
       ],
-      role: "Designed and built as a portfolio project.",
       results: [
-        { label: "Lead capture", after: "Every download", note: "Contact details collected before the syllabus" },
-        { label: "Status", after: "Not deployed yet" },
+        { label: "Leads", after: "Every download", note: "Contact details collected before the syllabus" },
+        { label: "Questions", after: "Answered instantly", note: "The chatbot handles the common ones" },
       ],
       media: [
-        { kind: "screenshot", src: "/images/projects/elitenex/hero.png", alt: "Elitenex course listing", caption: "Courses" },
-        { kind: "screenshot", src: "/images/projects/elitenex/syllabus.png", alt: "Elitenex syllabus download form", caption: "Syllabus lead capture" },
+        { kind: "screenshot", src: "/images/projects/course-admissions-website/hero.png", alt: "Course listing", caption: "Courses" },
+        { kind: "screenshot", src: "/images/projects/course-admissions-website/syllabus.png", alt: "Syllabus download form", caption: "Syllabus lead capture" },
       ],
     },
   },
@@ -580,8 +617,8 @@ export const projects: Project[] = [
     title: "LocalPilot",
     group: "product",
     chapter: "cockpit",
-    status: "in-development",
-    context: "Portfolio project",
+    status: "product",
+    context: "Our product",
     tagline: "The AI marketing cockpit for local businesses.",
     summary:
       "One dashboard to manage many Google Business Profiles — check and update profiles and write posts that improve each business's visibility. The platform is built; AI features are in progress.",
@@ -611,7 +648,6 @@ export const projects: Project[] = [
         { title: "Draft posts", detail: "Write posts for each business — AI drafting is in progress." },
         { title: "Approve", detail: "Nothing goes live until you click Approve." },
       ],
-      role: "Product idea, design and full-stack development.",
       results: [
         { label: "Platform", after: "Built", note: "Full stack live on Vercel" },
         { label: "AI features", after: "In progress", note: "OpenAI API for captions and images" },
@@ -639,215 +675,194 @@ export const projects: Project[] = [
 
   /* ---------------------------------------------- Chapter 4: pipeline */
   {
-    slug: "snowflake-data-platform",
-    title: "Snowflake Data Platform",
+    slug: "live-data-platform",
+    title: "Live Data Platform",
     group: "data",
     chapter: "pipeline",
-    status: "in-production",
-    context: FIRM,
-    tagline: "From scattered sources to curated tables that stay up to date on their own.",
+    status: "automation",
+    context: "Data platform",
+    tagline: "Pipelines and auto-refreshing tables that keep reporting data up to date.",
     summary:
-      "Python sync scripts load operational data into Snowflake; dynamic tables filter and transform it into a curated layer that refreshes automatically.",
+      "Pipelines bring data from databases and marketing feeds into one platform, where tables refresh on their own — so reports always show today's numbers.",
     tech: ["Snowflake", "Dynamic tables", "SQL", "Python", "pm2"],
     links: {},
     caseStudy: {
       overview:
-        "A Snowflake data platform that brings data from operational MySQL databases, a MongoDB collection and marketing ad-spend feeds into one place, and keeps transformed data up to date automatically with dynamic tables.",
+        "A data platform that brings operational databases and marketing feeds into one place and keeps the reporting tables up to date automatically.",
       problem: [
-        "Business data lived in separate systems: operational MySQL databases, a MongoDB collection and marketing ad-spend feeds.",
-        "[placeholder: what this made difficult before the platform — e.g. reporting, manual exports]",
+        "Business data often lives in separate systems — operational databases, a document store, ad-spend feeds — so reports are slow to build and quickly out of date.",
       ],
       built: [
-        "Python sync scripts, run on a schedule with pm2, that load source data into a raw layer in Snowflake.",
-        "Snowflake dynamic tables that filter and transform the raw data into a curated layer, keeping it automatically up to date from the source data.",
-        "A sync timestamp column on every table, so freshness can be checked across both layers.",
+        "Scheduled Python pipelines that load each source into a raw layer in Snowflake.",
+        "Dynamic tables that filter and transform the raw data into a curated layer that refreshes automatically.",
+        "A sync timestamp on every table, so freshness can be checked at any time.",
       ],
       features: [
-        "Three kinds of source: operational MySQL databases, a MongoDB collection, marketing ad-spend feeds",
-        "Scheduled Python sync scripts managed with pm2",
+        "Databases, a document store and ad-spend feeds in one platform",
+        "Scheduled Python pipelines",
         "Layered architecture: raw → curated",
         "Dynamic tables keep curated data up to date automatically",
-        "Sync timestamp on every table, used by the Staleness Agent",
+        "Sync timestamp on every table, used by the Data Freshness Agent",
       ],
       flow: [
-        { title: "Sources", detail: "Operational MySQL databases, a MongoDB collection and ad-spend feeds." },
-        { title: "Sync", detail: "Python scripts, scheduled with pm2, load the data into Snowflake." },
+        { title: "Sources", detail: "Operational databases, a document store and ad-spend feeds." },
+        { title: "Sync", detail: "Scheduled Python pipelines load the data into Snowflake." },
         { title: "Raw layer", detail: "Source data lands as-is, stamped with its sync time." },
         { title: "Curated layer", detail: "Dynamic tables filter and transform it, refreshing automatically." },
       ],
-      role: FIRM_ROLE,
       results: [
-        { label: "Curated data", after: "Always current", note: "Dynamic tables refresh automatically" },
-        { label: "Sources", after: "One platform", note: "MySQL, MongoDB and ad-spend feeds together" },
+        { label: "Reporting data", after: "Always current", note: "Tables refresh on their own" },
+        { label: "Sources", after: "One platform", note: "No more exporting and stitching by hand" },
       ],
-      media: [
-        { kind: "diagram", alt: "Sources to raw to curated data flow", caption: "Data flow (internal system — diagram only)" },
-        { kind: "screenshot", src: "/images/projects/snowflake-data-platform/hero.png", alt: "Snowflake data platform cover image", caption: "Cover", optional: true },
-      ],
+      media: [{ kind: "diagram", alt: "Sources to raw to curated data flow", caption: "Data flow" }, { kind: "screenshot", src: "/images/projects/live-data-platform/hero.png", alt: "Live Data Platform cover image", caption: "Cover", optional: true }],
     },
   },
 
   /* ---------------------------------------------- Chapter 5: watchtower */
   {
-    slug: "staleness-agent",
-    title: "Staleness Agent",
+    slug: "data-freshness-agent",
+    title: "Data Freshness Agent",
     group: "data",
     chapter: "watchtower",
-    status: "in-production",
-    context: FIRM,
-    tagline: "Daily freshness checks, automatic alerts and an LLM-diagnosed likely cause.",
+    status: "automation",
+    context: "AI agent",
+    tagline: "Every table checked daily, alerts when data is stale and AI that suggests the likely cause.",
     summary:
-      "A data-freshness monitor built entirely inside Snowflake. Every day it checks each table against a 24-hour rule, emails alerts and a daily report, and uses Snowflake Cortex to diagnose the likely cause.",
+      "Checks every table every day, alerts the team when data is older than 24 hours and uses AI to suggest the likely cause.",
     tech: ["Snowflake", "Snowflake Cortex", "SQL"],
     links: {},
     caseStudy: {
       overview:
-        "A data-freshness monitor built completely within Snowflake's native AI agent environment — no external tools. Every day it checks each table against a 24-hour rule, emails the team when data goes stale, sends an automatic daily report and uses an LLM on Snowflake Cortex to diagnose the likely cause.",
+        "An agent that checks every table every day, alerts the team when data is older than 24 hours, sends a daily report and uses AI to suggest the likely cause.",
       problem: [
-        "The data platform depends on every table staying fresh. When a table falls behind its source, the team needs to know quickly — and know where to start fixing.",
+        "When a table quietly falls behind, people make decisions on old numbers. The team needs to know quickly — and know where to start fixing.",
       ],
       built: [
-        "An agent, built completely within Snowflake's native AI agent environment, that checks table freshness daily across both the raw and curated layers using the sync timestamp column present on every table.",
-        "Any table whose latest sync is more than 24 hours old is flagged STALE, and an email alert goes to the team automatically.",
-        "An LLM running on Snowflake Cortex diagnoses the likely cause — for example a schema-related issue versus another failure — to speed up the fix.",
-        "A daily report is also sent automatically.",
+        "An agent, built inside Snowflake, that checks every table daily using the sync timestamp on each one.",
+        "Any table older than 24 hours is flagged as stale and the team gets an email alert automatically.",
+        "An LLM on Snowflake Cortex suggests the likely cause — for example a schema change versus another failure.",
+        "A daily report is sent automatically.",
       ],
       features: [
-        "Built entirely inside Snowflake — no external tools",
-        "Runs daily across both the raw and curated layers",
-        "24-hour freshness rule based on each table's sync timestamp",
-        "Automatic email alerts to the team",
-        "LLM-based cause diagnosis with Snowflake Cortex, e.g. schema change vs. other failure",
+        "Built entirely inside Snowflake",
+        "Runs daily across every table",
+        "24-hour freshness rule",
+        "Automatic email alerts",
+        "AI-suggested likely cause, e.g. schema change vs. other failure",
         "Automatic daily report",
-        "Times reported in IST",
       ],
       flow: [
-        { title: "Check", detail: "Runs daily across raw and curated tables." },
-        { title: "Compare", detail: "Reads each table's sync timestamp; older than 24 hours means STALE." },
-        { title: "Alert", detail: "An email alert notifies the team automatically." },
-        { title: "Diagnose", detail: "An LLM on Snowflake Cortex suggests the likely cause, such as “schema change detected”." },
+        { title: "Check", detail: "Runs daily across every table." },
+        { title: "Compare", detail: "Older than 24 hours means stale." },
+        { title: "Alert", detail: "An email alert goes to the team automatically." },
+        { title: "Diagnose", detail: "AI suggests the likely cause, such as “schema change detected”." },
         { title: "Report", detail: "A daily report is sent automatically." },
       ],
-      role: FIRM_ROLE,
       results: [
-        { label: "Freshness rule", after: "24 hours", note: "Every table, raw and curated, checked daily" },
-        { label: "Alerts", after: "Automatic", note: "Email to the team, times in IST" },
-        { label: "Triage", after: "LLM diagnosis", note: "Likely cause included with the alert" },
-        { label: "Reporting", after: "Daily", note: "Automatic daily report" },
+        { label: "Stale data", after: "Flagged every morning", note: "Before anyone builds a report on it" },
+        { label: "Triage", after: "Faster", note: "The likely cause arrives with the alert" },
       ],
-      media: [
-        { kind: "diagram", alt: "Daily check, alert, diagnosis and report flow", caption: "Agent flow (internal system — diagram only)" },
-        { kind: "screenshot", src: "/images/projects/staleness-agent/hero.png", alt: "Staleness Agent cover image", caption: "Cover", optional: true },
-      ],
+      media: [{ kind: "diagram", alt: "Daily check, alert, diagnosis and report flow", caption: "Agent flow" }, { kind: "screenshot", src: "/images/projects/data-freshness-agent/hero.png", alt: "Data Freshness Agent cover image", caption: "Cover", optional: true }],
     },
   },
 
   /* ---------------------------------------------- Chapter 6: agents */
   {
-    slug: "qagent",
-    title: "QAgent",
+    slug: "report-review-agent",
+    title: "Report Review Agent",
     group: "agents",
     chapter: "agents",
-    status: "in-production",
-    context: FIRM,
-    tagline: "Test reports analysed automatically, with the result emailed back and the full report one click away.",
+    status: "automation",
+    context: "AI agent",
+    tagline: "Test reports reviewed against your rules, with the outcome emailed back and the full report one click away.",
     summary:
-      "Analyses test reports for different items against predefined conditions, stores the analysis in Snowflake and replies by email with the result — plus a “View report” button for the full stored report.",
-    tech: ["Snowflake", "[confirm: other tools, e.g. Zapier / Gmail]"],
+      "Analyses test reports against predefined rules, stores the results and emails the outcome — with a “View report” button for the full report.",
+    tech: ["Snowflake", "Email"],
     highlights: [
-      "Checks each test report against predefined conditions",
-      "Stores every analysis in Snowflake",
-      "Emails the result back to the user",
-      "“View report” button opens the full stored report",
+      "Checks each test report against predefined rules",
+      "Stores every result",
+      "Emails the outcome back",
+      "“View report” button opens the full report",
     ],
     links: {},
     caseStudy: {
       overview:
-        "QAgent analyses test reports for different items against predefined conditions. It stores the analysis in Snowflake and replies to the user by email with the result; the reply includes a “View report” button that opens the full stored report.",
-      problem: ["[placeholder: how test reports were checked before QAgent — e.g. by hand, and how long it took]"],
+        "An agent that analyses test reports against predefined rules, stores the results and emails the outcome, with a “View report” button that opens the full stored report.",
+      problem: ["Checking every test report by hand against the same rules is slow, repetitive and easy to get wrong."],
       built: [
-        "An agent that analyses each incoming test report against predefined conditions.",
-        "Every analysis is stored in Snowflake.",
-        "The user gets the result by email, with a “View report” button that opens the full stored report.",
+        "An agent that analyses each incoming test report against predefined rules.",
+        "Every result is stored.",
+        "The outcome is emailed back, with a “View report” button that opens the full stored report.",
       ],
       features: [
-        "Analysis against predefined conditions, for different items",
-        "Analysis stored in Snowflake",
-        "Result emailed back to the user automatically",
-        "“View report” button in the reply opens the full stored report",
+        "Analysis against predefined rules",
+        "Results stored in Snowflake",
+        "Outcome emailed back automatically",
+        "“View report” button in the reply opens the full report",
       ],
       flow: [
-        { title: "Receive", detail: "A test report comes in. [confirm: how reports arrive — e.g. by email]" },
-        { title: "Analyse", detail: "The agent checks it against the predefined conditions." },
-        { title: "Store", detail: "The analysis is stored in Snowflake." },
-        { title: "Reply", detail: "The result is emailed back to the user." },
+        { title: "Receive", detail: "A test report comes in." },
+        { title: "Analyse", detail: "The agent checks it against the predefined rules." },
+        { title: "Store", detail: "The result is stored." },
+        { title: "Reply", detail: "The outcome is emailed back." },
         { title: "View", detail: "“View report” opens the full stored report." },
       ],
-      role: FIRM_ROLE,
       results: [
-        { label: "Analysis", after: "Automatic", note: "Each report checked against predefined conditions" },
-        { label: "Result", after: "By email", note: "With a “View report” button for the full report" },
-        { label: "Storage", after: "Snowflake", note: "Every analysis stored" },
+        { label: "Reports", before: "Checked by hand", after: "Reviewed automatically" },
+        { label: "Answers", after: "By email", note: "With a “View report” button for the details" },
       ],
-      media: [
-        { kind: "diagram", alt: "Test report to analysis to Snowflake to email reply flow", caption: "Agent flow (internal tool — diagram only)" },
-        { kind: "screenshot", src: "/images/projects/qagent/hero.png", alt: "QAgent cover image", caption: "Cover", optional: true },
-      ],
+      media: [{ kind: "diagram", alt: "Test report to analysis to storage to email reply flow", caption: "Agent flow" }, { kind: "screenshot", src: "/images/projects/report-review-agent/hero.png", alt: "Report Review Agent cover image", caption: "Cover", optional: true }],
     },
   },
   {
-    slug: "compliance-agent",
-    title: "Compliance Agent",
+    slug: "email-to-database-agent",
+    title: "Email-to-Database Agent",
     group: "agents",
     chapter: "agents",
-    status: "in-production",
-    context: FIRM,
-    tagline: "New compliance fields, added by one email — no developer, no back-and-forth.",
+    status: "automation",
+    context: "AI agent",
+    tagline: "New database fields, added by one email — no developer, no back-and-forth.",
     summary:
-      "The person responsible emails the field they need; the agent adds it to the database automatically and replies once it's done.",
+      "The right person emails a request; the agent adds the new field to the database automatically and replies when it's done.",
     tech: ["Snowflake", "Zapier", "Gmail"],
     highlights: [
       "Requests by plain email",
       "Adds the new field to the database automatically",
-      "Replies once the field is added",
+      "Replies when it's done",
       "No developer involved",
     ],
     links: {},
     caseStudy: {
       overview:
-        "The Compliance Agent lets the person responsible for compliance add a new database field just by sending an email. The agent adds the field automatically and replies once it's done — no developer, no back-and-forth.",
+        "An agent that lets the right person add a new database field just by sending an email. It adds the field automatically and replies when it's done — no developer, no back-and-forth.",
       problem: [
-        "Compliance requirements regularly introduce new fields that must be added to the database.",
-        "Adding one meant coordinating with multiple people and waiting for a developer to change the database.",
+        "New requirements keep bringing new fields that must be added to the database.",
+        "Each one meant coordinating with several people and waiting for a developer.",
       ],
       built: [
         "An agent, built with Snowflake, Zapier and Gmail, that reads field requests sent by email.",
         "It adds the requested field(s) to the database automatically.",
-        "It replies to the sender once the field(s) are added.",
+        "It replies to the sender when it's done.",
       ],
       features: [
         "Requests by plain email — no tickets",
         "Reads incoming requests through Gmail",
         "Picks out the field(s) to add",
         "Adds the new field(s) to the database automatically",
-        "Replies once the field(s) are added",
+        "Replies when it's done",
       ],
       flow: [
-        { title: "Email", detail: "The person responsible describes the new field(s) in an email." },
+        { title: "Email", detail: "The right person describes the new field(s) in an email." },
         { title: "Read", detail: "The agent picks up the request through Gmail." },
         { title: "Extract", detail: "It takes the field(s) that need to be added." },
         { title: "Add", detail: "The new field(s) are added to the database." },
-        { title: "Confirm", detail: "The agent replies once it's done." },
+        { title: "Confirm", detail: "The agent replies when it's done." },
       ],
-      role: FIRM_ROLE,
       results: [
         { label: "Adding a field", before: "Many people + a developer", after: "One email" },
-        { label: "Confirmation", after: "Automatic", note: "Reply once the field is added" },
+        { label: "Confirmation", after: "Automatic", note: "A reply as soon as the field is added" },
       ],
-      media: [
-        { kind: "diagram", alt: "Email to Gmail to agent to database flow", caption: "Agent flow (internal tool — diagram only)" },
-        { kind: "screenshot", src: "/images/projects/compliance-agent/hero.png", alt: "Compliance Agent cover image", caption: "Cover", optional: true },
-      ],
+      media: [{ kind: "diagram", alt: "Email to agent to database flow", caption: "Agent flow" }, { kind: "screenshot", src: "/images/projects/email-to-database-agent/hero.png", alt: "Email-to-Database Agent cover image", caption: "Cover", optional: true }],
     },
   },
 ];
@@ -857,94 +872,81 @@ export const projects: Project[] = [
 /** Impact: before → after statements, no invented numbers. */
 export const metrics: Metric[] = [
   {
-    id: "compliance",
-    label: "Compliance fields",
+    id: "fields",
+    label: "New database fields",
     before: "Many people + a developer",
     after: "One email",
-    note: "The agent adds the field and replies when it's done",
+    note: "The Email-to-Database Agent adds the field and replies when it's done.",
   },
   {
-    id: "qagent",
+    id: "review",
     label: "Test reports",
-    after: "Answered automatically",
-    note: "Test reports analysed and answered automatically, with a link to the full report",
+    before: "Checked by hand",
+    after: "Reviewed automatically",
+    note: "The Report Review Agent checks every report and emails the outcome.",
   },
   {
     id: "freshness",
     label: "Data freshness",
-    after: "24-hour rule",
-    note: "Every table checked daily against a 24-hour rule, with automatic alerts",
+    before: "Stale data discovered too late",
+    after: "Flagged every morning",
+    note: "The Data Freshness Agent checks every table, every day.",
+  },
+  {
+    id: "websites",
+    label: "Your website",
+    before: "A plain website",
+    after: "A site visitors remember",
+    note: "Websites that build trust and turn visitors into enquiries.",
   },
 ];
 
-/* ----------------------------------------------------------------- skills */
+/* --------------------------------------------------------------- services */
 
+/** "What we do": the services (grouped in four columns; the last one is the tech we build with). */
 export const skillGroups: SkillGroup[] = [
   {
-    name: "Frontend",
-    skills: [{ name: "React" }, { name: "Next.js" }, { name: "Tailwind CSS" }, { name: "HTML & CSS" }, { name: "JavaScript" }],
-  },
-  {
-    name: "Backend",
+    name: "Websites",
     skills: [
-      { name: "Node.js" },
-      { name: "Express" },
-      { name: ".NET / C#" },
-      { name: "Python" },
-      { name: "Java", note: "some experience" },
+      { name: "3D & animated websites", note: "remembered" },
+      { name: "Business websites", note: "trusted" },
     ],
   },
   {
-    name: "Data",
-    skills: [{ name: "Snowflake" }, { name: "Dynamic tables" }, { name: "SQL" }, { name: "MongoDB" }, { name: "Supabase" }],
+    name: "Apps & automation",
+    skills: [
+      { name: "Web applications", note: "dashboards, portals" },
+      { name: "Workflow automation", note: "less manual work" },
+    ],
   },
   {
-    name: "AI & Automation",
+    name: "AI & data",
     skills: [
-      { name: "AI agents / LLM apps" },
-      { name: "OpenAI API" },
-      { name: "Snowflake Cortex" },
-      { name: "Zapier" },
-      { name: "Gmail integrations" },
+      { name: "AI agents", note: "they read, check, reply" },
+      { name: "Data platforms", note: "always up to date" },
     ],
+  },
+  {
+    name: "Tech we use",
+    skills: [{ name: "React / Next.js" }, { name: "Node.js" }, { name: "Python" }, { name: "Snowflake" }, { name: "OpenAI API" }],
   },
 ];
 
-/* ------------------------------------------------------------- experience */
+/* ----------------------------------------------------------- how we work */
 
+/** "How we work": five steps (no dates, no timeline). */
 export const experience: ExperienceItem[] = [
-  {
-    title: "Full-Stack Developer",
-    org: "A large real estate firm",
-    short: "AI agents, automations and the Snowflake data platform.",
-    points: [
-      "Build AI agents and automations that remove manual work: Compliance Agent (new database fields added by email), QAgent (test report analysis with emailed results and stored reports) and Staleness Agent (daily data-freshness checks with AI diagnosis).",
-      "Build and maintain the Snowflake data platform: Python sync pipelines loading source systems into Snowflake, and dynamic tables that keep curated data up to date.",
-      "Develop internal full-stack web applications. [confirm: any to name]",
-    ],
-  },
-  {
-    title: "Freelance Web Developer",
-    org: "Freelance clients",
-    short: "Business websites for OVI IoT Solutions and Masstech Business Solutions.",
-    points: [
-      "Design and build business websites for clients: OVI IoT Solutions (IoT company website) and Masstech Business Solutions (corporate website with a working careers system, automated emails and an HR admin dashboard).",
-    ],
-  },
-  {
-    title: "Portfolio projects",
-    org: "Own projects",
-    short: "LocalPilot, an AI marketing platform, and Elitenex, an ed-tech course website.",
-    points: [
-      "LocalPilot (AI marketing platform for local businesses, in development) and Elitenex (ed-tech course website).",
-    ],
-  },
+  { title: "Discover", org: "Step 01", short: "We learn your business and your goals.", points: ["We learn your business, your customers and what success looks like."] },
+  { title: "Design", org: "Step 02", short: "We plan and design the experience.", points: ["We plan the structure and design how it looks, feels and moves."] },
+  { title: "Build", org: "Step 03", short: "We build it properly.", points: ["We build it fast, clean and responsive — with automation and AI where it helps."] },
+  { title: "Launch", org: "Step 04", short: "We test and go live.", points: ["We test everything and take it live."] },
+  { title: "Support", org: "Step 05", short: "We stay on hand.", points: ["We stay on hand for updates, fixes and the next idea."] },
 ];
 
 /* ----------------------------------------------------------------- footer */
 
 export const footer = {
-  note: "Designed and built by Yogesh Gangarde.",
+  note: `© 2026 ${COMPANY}`,
 } as const;
 
 /* ---------------------------------------------------------------- helpers */

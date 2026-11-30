@@ -8,7 +8,7 @@
 export type Device = "mobile" | "desktop";
 
 /** Set by the browser when the server's guess was wrong; the proxy trusts it over the user agent. */
-export const DEVICE_COOKIE = "yg-device";
+export const DEVICE_COOKIE = "site-device";
 
 /** Phones, small tablets, any touch-first screen (iPads in landscape too). Motion preference is NOT part of it. */
 export const MOBILE_QUERY = "(max-width: 1023.98px), (pointer: coarse)";

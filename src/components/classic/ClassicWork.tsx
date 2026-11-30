@@ -1,18 +1,10 @@
 import { ClassicSection } from "@/components/classic/ClassicSection";
 import { ProjectCard } from "@/components/ui/ProjectCard";
-import { projectsInGroups, type ProjectGroup } from "@/data/content";
+import { projectsInGroups, uiText, type ProjectGroup } from "@/data/content";
 
 const groups: { title: string; description: string; groups: ProjectGroup[] }[] = [
-  {
-    title: "AI agents & data",
-    description: "In production at a large real estate firm.",
-    groups: ["agents", "data"],
-  },
-  {
-    title: "Websites & products",
-    description: "Freelance client work and portfolio projects.",
-    groups: ["product", "web"],
-  },
+  { ...uiText.sections.work.groups.web, groups: ["web", "product"] },
+  { ...uiText.sections.work.groups.automation, groups: ["agents", "data"] },
 ];
 
 export function ClassicWork() {
@@ -20,9 +12,9 @@ export function ClassicWork() {
     <ClassicSection
       id="work"
       number="02"
-      label="Work"
-      title="Selected work"
-      intro="Every project opens a full case study: the problem, what I built, how it works and the results."
+      label={uiText.sections.work.label}
+      title={uiText.sections.work.title}
+      intro={uiText.sections.work.intro}
     >
       <div className="space-y-16">
         {groups.map((group) => (

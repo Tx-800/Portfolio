@@ -54,7 +54,7 @@ Hero headline: `text-wrap: balance`, "AI agents." never splits → 3 lines at 36
 - **Journey chapters:** each at least one screen tall (hold zones are added in Phase 2). Panels alternate left and right on desktop (`lg:w-[min(600px,50%)]`). Card-grid chapters ("wide") put a heading panel above the full-width grid. On mobile, panels stack (Phase 2/3 moves them into the lower part of the screen over the 3D).
 
 ## 5. Components
-- **Logo / wordmark:** "yogesh" in Sora 700 with an orange asterisk.
+- **Logo / wordmark:** the short company name (`profile.wordmark`) in Sora 700 with an orange asterisk.
 - **Header:** wordmark, Classic/Immersive toggle (secondary pill), **"Let's talk"** CTA as a solid `heading`-coloured pill with dark text.
 - **Primary button:** `bg-plasma` pill, dark text, orange glow (`shadow-glow`). Hover brightens the glow.
 - **Secondary button:** pill, 1px `border-strong`, light text.
@@ -86,7 +86,7 @@ Hero headline: `text-wrap: balance`, "AI agents." never splits → 3 lines at 36
 | 3 | Cockpit with small screens | Screens light up orange one by one |
 | 4 | Glowing tubes → faceted glass cube | Inner table slabs refresh with a warm light sweep |
 | 5 | Scanner ring over tables | Fresh slabs glow **orange**; one turns **cold blue** (stale) → envelope → "schema change detected" |
-| 6 | Node network, 2 clusters (QAgent, Compliance) | Orange/pink pulses; hover/tap a cluster; for QAgent a test report flies in, its checks light up (pass / fail) and a reply envelope with a "View report" pill flies out; an envelope arrives and a field slots in for Compliance |
+| 6 | Node network, 2 clusters (Report Review Agent, Field Request) | Orange/pink pulses; hover/tap a cluster; for Report Review Agent a test report flies in, its checks light up (pass / fail) and a reply envelope with a "View report" pill flies out; an envelope arrives and a field slots in for Field Request |
 | 7 | Floating dashboard | Lights up; HTML metrics count up in gold |
 | 8 | Skill-label cluster | Drag to rotate; the packet orbits it |
 | 9 | Inbox / envelope | Packet flies in; the envelope glows |

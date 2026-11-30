@@ -6,8 +6,8 @@ import { coreText } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 /**
- * The two agent clusters as tap targets, floating in the Core's top corners (left = QAgent,
- * right = Compliance, matching the network). Tapping one focuses that cluster in the 3D
+ * The two agent clusters as tap targets, floating in the Core's top corners (left = Report review,
+ * right = Field request, matching the network). Tapping one focuses that cluster in the 3D
  * (core.focusOverride); once the Core stops being the network, the scroll takes over again.
  */
 export function FocusPills({ initial }: { initial: -1 | 1 }) {

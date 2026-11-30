@@ -23,7 +23,7 @@ const SHIFT = [0, 0.22, -0.12, 0.06, -0.05, 0.2, -0.16, 0.04, 0.16];
  * Core is between them. When scrolling crosses into another pair of shapes (another chapter),
  * the CPU copies that pair into the two buffers once (see useFrame below). Per particle:
  *   1. effects: each side gets its shape's own effect (fx): screens lighting up, the cube's
- *      refresh layer, a table going stale, cluster focus, QAgent's report, many → one, the flap closing…
+ *      refresh layer, a table going stale, cluster focus, the review agent's report, many → one, the flap closing…
  *   2. stagger: each particle starts its trip a little later (aRandom.w), so a shape dissolves
  *      and re-forms in waves instead of all at once;
  *   3. in-between drama: sin(π·f) is 0 at both shapes and 1 halfway, so particles BURST outward
@@ -95,28 +95,28 @@ const vertexShader = /* glsl */ `
         bright *= 1.6 * (1.0 - smoothstep(0.7, 1.0, uEnvelope));
       }
     } else if (shape < 5.5) {
-      // QAgent, scrubbed by uReport: the test report flies in from the left (meta 3), its check
+      // Report review, scrubbed by uReport: the test report flies in from the left (meta 3), its check
       // marks light up one by one (4.0 / 4.1 / 4.2; the middle one is a "fail"), then the reply
-      // envelope (5) flies out. Only visible while the QAgent cluster is in focus.
-      float qagent = clamp(-uFocus, 0.0, 1.0);
+      // envelope (5) flies out. Only visible while the Report review cluster is in focus.
+      float review = clamp(-uFocus, 0.0, 1.0);
       float arrive = ease(clamp(uReport / 0.3, 0.0, 1.0));
       float reply = clamp((uReport - 0.62) / 0.38, 0.0, 1.0);
       if (meta < 1.5) {
-        // network: the cluster in focus glows, the other one dims (meta: 0 QAgent, 1 Compliance, .5 bridge)
+        // network: the cluster in focus glows, the other one dims (meta: 0 Report review, 1 Field request, .5 bridge)
         float side = meta * 2.0 - 1.0;
         float match = 1.0 - abs(side - uFocus) * 0.5;
         bright *= mix(0.22, 1.5, match);
-        // The QAgent cluster steps back while its report sits in front of it, so the page reads.
-        if (meta < 0.25) bright *= 1.0 - 0.9 * arrive * qagent * (1.0 - reply);
+        // The Report review cluster steps back while its report sits in front of it, so the page reads.
+        if (meta < 0.25) bright *= 1.0 - 0.9 * arrive * review * (1.0 - reply);
       } else {
         if (meta < 3.5) {
           p.x -= (1.0 - arrive) * 2.4;
-          bright *= arrive * qagent * 1.1;
+          bright *= arrive * review * 1.1;
         } else if (meta < 4.5) {
           float row = floor((meta - 4.0) * 10.0 + 0.5);
           float on = smoothstep(0.3 + row * 0.09, 0.36 + row * 0.09, uReport);
           col = row == 1.0 ? uPink : uGold;
-          bright *= mix(0.0, 2.4, on) * qagent;
+          bright *= mix(0.0, 2.4, on) * review;
         } else {
           p += vec3(-1.5, 1.15, 0.8) * reply * reply;
           bright *= step(0.001, reply) * (1.0 - smoothstep(0.75, 1.0, reply)) * 1.8;

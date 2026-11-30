@@ -4,7 +4,7 @@ import { ProjectSpotlight } from "@/components/ui/ProjectSpotlight";
 import { getChapter, getProject } from "@/data/content";
 
 export function WatchtowerSection() {
-  const project = getProject("staleness-agent");
+  const project = getProject("data-freshness-agent");
 
   return (
     <ChapterSection chapter={getChapter("watchtower")} layout="right">

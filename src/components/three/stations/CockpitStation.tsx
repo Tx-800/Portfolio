@@ -31,7 +31,7 @@ const OFF = 0.08;
 
 /**
  * 03 — The Cockpit. A sleek control desk with a wall of small screens, one per client business.
- * When the camera parks here, the screens light up one by one, as if LocalPilot just synced them.
+ * When the camera parks here, the screens light up one by one, as if the dashboard just synced them.
  */
 export function CockpitStation() {
   const { palette, glow, tier } = useScene();

@@ -6,13 +6,13 @@ import { Txt } from "@/components/ui/Txt";
 import { coreText, getChapter, getProject } from "@/data/content";
 
 const BEATS: { id: StopId; slug: string; side: -1 | 1 }[] = [
-  { id: "agents.qagent", slug: "qagent", side: -1 },
-  { id: "agents.compliance", slug: "compliance-agent", side: 1 },
+  { id: "agents.review", slug: "report-review-agent", side: -1 },
+  { id: "agents.fields", slug: "email-to-database-agent", side: 1 },
 ];
 
 /**
- * 06 — The Agents: QAgent beat (a test report flies into the left cluster, its checks light up,
- * the reply flies out) → Compliance beat. The Core is a network with two clusters (tap to focus).
+ * 06 — The Agents: Report review beat (a test report flies into the left cluster, its checks light up,
+ * the reply flies out) → Field request beat. The Core is a network with two clusters (tap to focus).
  */
 export function AgentsChapter() {
   const agents = getChapter("agents");
