@@ -19,8 +19,8 @@ function ShortList({ items }: { items: readonly string[] }) {
 /** 03 — The Cockpit: "One dashboard, many businesses" → Built vs In progress. The Core is a grid of screens. */
 export function CockpitChapter() {
   const cockpit = getChapter("cockpit");
-  const localpilot = getProject("localpilot");
-  if (!localpilot) return null;
+  const dashboard = getProject("localpilot");
+  if (!dashboard) return null;
   return (
     <section id="cockpit" aria-labelledby="core-cockpit" className={sceneClass}>
       <SplitHeading as="h2" id="core-cockpit" lines={coreText.cockpitHeading} />
@@ -29,10 +29,10 @@ export function CockpitChapter() {
           <ChapterTag chapter={cockpit} />
           <HeadingLine text={coreText.cockpitHeading[0]} className="mt-3" />
         </TopZone>
-        <Satellites items={localpilot.tech.filter((tech) => !tech.includes("(")).map((label) => ({ label }))} label={localpilot.title} />
+        <Satellites items={dashboard.tech.filter((tech) => !tech.includes("(")).map((label) => ({ label }))} label={dashboard.title} />
         <BottomZone>
           <HeadingLine text={coreText.cockpitHeading[1]} accent={coreText.cockpitHeading[1]} />
-          <p className="mt-3 label-mono text-body">{`${localpilot.title} · ${localpilot.context}`}</p>
+          <p className="mt-3 label-mono text-body">{`${dashboard.title} · ${dashboard.context}`}</p>
         </BottomZone>
       </Beat>
 
@@ -40,12 +40,12 @@ export function CockpitChapter() {
       <Beat id="cockpit.progress">
         <TopZone>
           <p className="label-mono text-gold">{coreText.built}</p>
-          <ShortList items={coreText.localpilotBuilt} />
+          <ShortList items={coreText.dashboardBuilt} />
         </TopZone>
         <BottomZone>
           <p className="label-mono text-accent">{coreText.inProgress}</p>
-          <ShortList items={coreText.localpilotInProgress} />
-          <CaseStudyPill slug={localpilot.slug} />
+          <ShortList items={coreText.dashboardInProgress} />
+          <CaseStudyPill slug={dashboard.slug} />
         </BottomZone>
       </Beat>
     </section>

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 /** 04 — The Pipeline & Warehouse: "Data that refreshes itself" → Sources / Raw → Curated. The Core is a crystal cube. */
 export function PipelineChapter() {
   const pipeline = getChapter("pipeline");
-  const project = getProject("snowflake-data-platform");
+  const project = getProject("live-data-platform");
   if (!project) return null;
   return (
     <section id="pipeline" aria-labelledby="core-pipeline" className={sceneClass}>

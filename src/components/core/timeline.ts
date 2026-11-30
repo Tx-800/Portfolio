@@ -57,11 +57,12 @@ const STOP_DEFS = [
   { id: "watchtower.daily", chapter: "watchtower", travel: 1.0, legs: 1.6, hold: 0.55, gate: true },
   { id: "watchtower.stale", chapter: "watchtower", travel: 0.6, legs: 1, hold: 0.7 },
   { id: "watchtower.cause", chapter: "watchtower", travel: 0.6, legs: 1, hold: 0.6 },
-  { id: "agents.qagent", chapter: "agents", travel: 1.0, legs: 1.6, hold: 0.8, gate: true },
-  { id: "agents.compliance", chapter: "agents", travel: 0.6, legs: 1, hold: 0.7 },
-  { id: "impact.compliance", chapter: "impact", travel: 1.0, legs: 1.6, hold: 0.7, gate: true },
-  { id: "impact.qagent", chapter: "impact", travel: 0.6, legs: 1, hold: 0.55 },
+  { id: "agents.review", chapter: "agents", travel: 1.0, legs: 1.6, hold: 0.8, gate: true },
+  { id: "agents.fields", chapter: "agents", travel: 0.6, legs: 1, hold: 0.7 },
+  { id: "impact.fields", chapter: "impact", travel: 1.0, legs: 1.6, hold: 0.7, gate: true },
+  { id: "impact.review", chapter: "impact", travel: 0.6, legs: 1, hold: 0.55 },
   { id: "impact.freshness", chapter: "impact", travel: 0.6, legs: 1, hold: 0.55 },
+  { id: "impact.websites", chapter: "impact", travel: 0.6, legs: 1, hold: 0.55 },
   { id: "builder.skills", chapter: "builder", travel: 1.0, legs: 1.6, hold: 0.8, gate: true },
   { id: "builder.role", chapter: "builder", travel: 0.6, legs: 1, hold: 0.55 },
   { id: "builder.freelance", chapter: "builder", travel: 0.6, legs: 1, hold: 0.55 },
@@ -179,9 +180,9 @@ export interface CoreEffects {
   stale: number;
   /** …and the alert envelope shoots out of it. */
   envelope: number;
-  /** Network: −1 = QAgent cluster in focus, +1 = Compliance. */
+  /** Network: −1 = Report review cluster in focus, +1 = Field request. */
   focus: number;
-  /** QAgent: a test report flies in (0 → .3), its checks light up (→ .6), the reply flies out (→ 1). */
+  /** Report review: a test report flies in (0 → .3), its checks light up (→ .6), the reply flies out (→ 1). */
   report: number;
   /** Many → one: the ring of people (+ a developer) collapses into one email. */
   collapse: number;
@@ -193,8 +194,8 @@ export function effectsAt(t: number): CoreEffects {
   const cockpit = chapterStart("cockpit");
   const pipeline = chapterStart("pipeline");
   const stale = stop("watchtower.stale");
-  const qagent = stop("agents.qagent");
-  const compliance = stop("agents.compliance");
+  const review = stop("agents.review");
+  const fields = stop("agents.fields");
   const impact = chapterStart("impact");
   const links = stop("contact.links");
   return {
@@ -202,8 +203,8 @@ export function effectsAt(t: number): CoreEffects {
     sweep: ramp(t, pipeline.t0, lastOf("pipeline").t1),
     stale: smooth(ramp(t, stale.travelT[0] + 0.2, stale.t0 + 0.1)),
     envelope: ramp(t, stale.t0 + 0.15, stale.t1 + 0.35),
-    focus: -1 + 2 * smooth(ramp(t, compliance.travelT[0], compliance.travelT[1])),
-    report: ramp(t, qagent.t0 - 0.2, qagent.t1),
+    focus: -1 + 2 * smooth(ramp(t, fields.travelT[0], fields.travelT[1])),
+    report: ramp(t, review.t0 - 0.2, review.t1),
     collapse: smooth(ramp(t, impact.t0 - 0.1, impact.t0 + 0.45)),
     flap: smooth(ramp(t, links.travelT[0], links.t0)),
   };

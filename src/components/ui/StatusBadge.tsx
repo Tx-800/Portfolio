@@ -1,7 +1,7 @@
 import { statusLabels, type ProjectStatus } from "@/data/content";
 import { cn } from "@/lib/utils";
 
-/** Small gold mono pill. The dot pulses for in-development work. */
+/** Small gold mono pill. The dot pulses for our in-development product and is a ring for concepts. */
 export function StatusBadge({ status, className }: { status: ProjectStatus; className?: string }) {
   return (
     <span
@@ -14,8 +14,8 @@ export function StatusBadge({ status, className }: { status: ProjectStatus; clas
         aria-hidden="true"
         className={cn(
           "size-1.5 rounded-full bg-gold",
-          status === "in-development" && "animate-pulse motion-reduce:animate-none",
-          status === "portfolio" && "bg-transparent ring-1 ring-gold",
+          status === "product" && "animate-pulse motion-reduce:animate-none",
+          status === "concept" && "bg-transparent ring-1 ring-gold",
         )}
       />
       {statusLabels[status]}

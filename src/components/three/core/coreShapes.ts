@@ -221,11 +221,11 @@ const scan: Generator = (_i, _n, rand, p) => {
 };
 
 /* ---------------------------------------------------------------- 5 agent network */
-/** QAgent's test report: a small page in front of the left cluster. */
+/** the review agent's test report: a small page in front of the left cluster. */
 const REPORT = { cx: -0.55, cy: 0.04, w: 0.44, h: 0.58, rows: [0.1, -0.04, -0.18] };
 const network = (() => {
-  // Two clusters of nodes (QAgent left, Compliance right), linked inside, two bridges. In front
-  // of the QAgent cluster: a test report with three check marks and the reply envelope (the
+  // Two clusters of nodes (Report review left, Field request right), linked inside, two bridges. In front
+  // of the Report review cluster: a test report with three check marks and the reply envelope (the
   // shader flies the report in, lights the checks and sends the reply out).
   const rand = rng(23);
   const clusters = [
@@ -271,7 +271,7 @@ const network = (() => {
       p[0] = l.a.x + (l.b.x - l.a.x) * u;
       p[1] = l.a.y + (l.b.y - l.a.y) * u;
       p[2] = l.a.z + (l.b.z - l.a.z) * u;
-      return l.meta; // meta: 0 QAgent, 1 Compliance, 0.5 bridge
+      return l.meta; // meta: 0 Report review, 1 Field request, 0.5 bridge
     }
     if (pick < 0.92) {
       along(page, rand2(), p);

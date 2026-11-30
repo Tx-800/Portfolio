@@ -20,9 +20,9 @@ Legend: `[ ]` todo · `[x]` done · `[~]` partial
 - [x] Base metadata, `not-found.tsx` placeholder, temporary `/`
 ### (a+) Solar Plasma design system
 - [x] Tokens, gradients, glows, shadows in `globals.css`. Contrast verified (UIUX §2)
-- [x] Fonts: Syne / Inter / IBM Plex Mono. Wordmark "yogesh*". "Let's talk" CTA
+- [x] Fonts: Syne / Inter / IBM Plex Mono. Wordmark "<short name>*". "Start a project" CTA
 - [x] Placeholders as mono + dashed underline (no colour)
-- [x] Content: verified OVI/Masstech tech, restored project dates, job title → placeholder
+- [x] Content: verified project tech, job title → placeholder
 ### (b) Chapter panels + case studies
 - [x] `src/components/sections/*`: 10 chapter sections as HTML panels on `/`
 - [x] `CaseStudy` component + `/work/[slug]` (static params, metadata, sticky TOC, diagrams/screenshot placeholders)
@@ -85,10 +85,10 @@ Legend: `[ ]` todo · `[x]` done · `[~]` partial
 - [x] Superseded by v3 (2026-11-23)
 
 ## Mobile redesign v3: full-screen cinematic scenes (replaces v2)
-- [x] Oryzo reference frames studied (docs/reference/sheet_01–05). v2 flow code removed; `/flow` now hosts the v3 prototype (noindex, not linked)
+- [x] Reference frames of a third-party site studied (not kept in this repo). v2 flow code removed; `/flow` now hosts the v3 prototype (noindex, not linked)
 - [x] Architecture: tall track + one sticky full-screen stage (back type · canvas · front text · UI). One GSAP ScrollTrigger (scrub 0.6) → t in screens; one ticker callback applies HTML beats and renders the 3D (R3F frameloop="never" + advance)
 - [x] Fixed UI: wordmark, Menu pill (native <dialog> chapter list), progress bar + counter, "Scroll to continue". Site header hidden in stage mode on this route
-- [x] Scene 1 Spark (huge headline behind the packet, dive into its surface, plasma flash) · Scene 2 Websites (viewfinder frame, wipe swaps OVI → Masstech → Elitenex, persistent glass card) · Scene 3 Cockpit (pull-back: window becomes a cockpit screen, packet drops onto the desk, screens light up; Built / In progress beats)
+- [x] Scene 1 Spark (huge headline behind the packet, dive into its surface, plasma flash) · Scene 2 Websites (viewfinder frame, wipe swaps the three website projects, persistent glass card) · Scene 3 Cockpit (pull-back: window becomes a cockpit screen, packet drops onto the desk, screens light up; Built / In progress beats)
 - [x] Reduced motion / no WebGL / desktop width: same DOM as stacked sections
 - [x] `npm run shots -- --flow`: 12 beats + mid-transitions at 390×844 / 360×800, text overlap + off-screen checks (all pass); desktop unchanged
 - [x] Superseded by v4 (2026-11-24)
@@ -104,22 +104,35 @@ Legend: `[ ]` todo · `[x]` done · `[~]` partial
 - [x] Chapters 4–9: crystal cube (refresh layer sweeps up) · scanning ring (a table turns cold blue, alert envelope shoots out) · agent network (two clusters, tap to focus) · bar collapsing ~2 days → 3–5 min · spinning skill globe (skill groups as satellites) · envelope closing with the core as seal, circular "Let's build something" text, contact pills
 - [x] Morph now uploads only the current pair of shapes (9 shapes, CPU swap per chapter); per-chapter accent for gates and streaks
 - [x] `npm run shots -- --flow`: 40 moments × 390×844 / 360×800, all checks pass; desktop unchanged
-- [x] Content update (2026-11-24): résumé removed, new headline, QAgent replaces Onboarding, Impact as before → after statements, Experience without dates
+- [x] Content update (2026-11-24): résumé removed, new headline, Report Review Agent replaces an earlier agent, Impact as before → after statements, Experience without dates
 - [ ] Owner: review chapters 4–9 on a real phone
 
 ## Device routing: "/" serves the right experience (2026-11-25)
-- [x] `src/proxy.ts` (Next 16's name for middleware): phones / tablets by user agent → internal REWRITE of "/" to `/m` (the Data Core); URL stays "/"; a `yg-device` cookie overrides the user agent. Both pages stay static (○)
+- [x] `src/proxy.ts` (Next 16's name for middleware): phones / tablets by user agent → internal REWRITE of "/" to `/m` (the Data Core); URL stays "/"; a `site-device` cookie overrides the user agent. Both pages stay static (○)
 - [x] `DeviceSwitch` on both pages: matchMedia `(max-width: 1023.98px), (pointer: coarse)`; on a wrong guess (iPad as Mac, "Desktop site", foldables, rotation / resize) it writes the cookie and reloads "/" (max 2 switches a minute)
 - [x] One 3D world only: the desktop canvas and the boot terminal don't start on a phone-class screen; the Data Core canvas only in stage mode. Each route dynamically imports its own 3D chunk
 - [x] `/flow` → `/m` (canonical "/", indexable: Google's smartphone crawler gets it for "/"). Chapter ids + `/#chapter` deep links fly the Data Core to that chapter
 - [x] `npm run shots`: new routing pass (desktop, phone, iPad-as-Mac, Desktop-site, phone UA on a big screen, resized window, deep link, case-study overlay); phones capture the Data Core on "/"; the old pinned-stage phone pass is removed
 - [ ] Retire the pinned-stage mobile code on the desktop journey (`stage:` variant, scene cards, MetricBeats, carousel, stacked cards): phones never get that page now
 
+## Anonymised version (2026-11-30, superseded by the company showcase below)
+- [x] Personal identity removed; wordmark moved into `content.ts`
+- [x] 8 projects renamed (slugs, /work pages, image folders, satellites, 3D labels); real links removed; descriptions rewritten without client names, client service / sector lists or project dates
+- [x] Code identifiers renamed (agent clusters `review` / `fields`, stop ids, metric ids, `dashboardBuilt`); storage keys `site-device`, `site-device-switches`, `site-boot-seen`
+- [x] Dev LAN origin removed, third-party reference screenshots removed, docs updated
+
+## Company showcase (2026-11-30)
+- [x] Copy rewritten as "we" for [COMPANY NAME] (name, wordmark, email are placeholders in `content.ts`); no employer anywhere
+- [x] OVI IoT Solutions and LocalPilot restored from commit 6f78324 (voice and labels only); the other two website projects anonymised as Corporate Website & Hiring System / Course & Admissions Website; four automation solutions
+- [x] Statuses: Client project · Our product — in development · Concept project · Automation solution. Case studies: The challenge · What we built · Key features · How it works · Tech · What it means for the client
+- [x] Impact: four before → after statements (mobile gets a fourth beat); What we do (services) + How we work (5 steps); Organization JSON-LD; header CTA "Start a project"
+- [ ] Owner: company name, short name, business email (+ optional WhatsApp, LinkedIn, Instagram, location)
+
 ## Phase 7: SEO, audits, deploy
 - [ ] Per-page metadata, OG images (site + per case study), sitemap, robots, JSON-LD Person
 - [ ] Lighthouse desktop + mobile against the targets in PRD §2. Accessibility pass (axe, keyboard, NVDA, reduced motion)
 - [ ] Grep for `[placeholder` / `[confirm` / `[FILL` before launch
-- [ ] Unknown `/work/<slug>` returns HTTP 200 (streamed 404 UI + noindex, a PPR side effect). Return a real 404 (e.g. via `proxy`)
+- [x] Unknown `/work/<slug>` returns a real 404: `proxy.ts` checks the slug against the projects (the page itself streams its 404 UI with a 200 status, a PPR side effect)
 - [ ] GitHub → Vercel, set `NEXT_PUBLIC_SITE_URL`, domain
 
 ---
@@ -133,8 +146,8 @@ Legend: `[ ]` todo · `[x]` done · `[~]` partial
 | 2026-11-23 | Boot screen not on the rail. Full on first visit, 1 s on repeat visits in a session | Owner's decision / default 13 |
 | 2026-11-23 | Internal firm projects use flow diagrams, not screenshots | Internal tools can't be shown |
 | 2026-11-23 | Native touch scroll on mobile (Lenis `syncTouch: false`) | Feels better on phones |
-| 2026-11-23 | Project dates only for Elitenex (Jan 2026), Masstech (Apr 2026), OVI (Oct 2026). Role ranges kept | Owner restored these after first removing all dates |
-| 2026-11-23 | OVI = HTML, custom CSS, JavaScript. Masstech = custom CSS, JavaScript, PHP form handling, SMTP email | Owner: use what the live source shows (no Bootstrap, scroll library or ExcelJS) |
+| 2026-11-30 | Only OVI keeps its date (restored entry); anonymised projects have none | Dates could identify anonymised clients |
+| 2026-11-23 | OVI = HTML, CSS, JavaScript, Bootstrap. Corporate website = custom CSS, JavaScript, PHP, SMTP | Owner's stacks |
 | 2026-11-23 | **Solar Plasma** design system replaces the cyan system | Owner's step (a) review |
 | 2026-11-23 | Job title at the firm = placeholder; no "AI/ML" | Owner hasn't confirmed the exact title |
 | 2026-11-23 | Case studies: `notFound()` for unknown slugs | `dynamicParams` is unavailable with cacheComponents |
@@ -176,7 +189,6 @@ Legend: `[ ]` todo · `[x]` done · `[~]` partial
 | 2026-11-23 | svh units for stage/card; engine reads the stage's and card's pixel sizes from the DOM | Stable triggers when the mobile URL bar shows/hides |
 | 2026-11-23 | Stage slides away (transform) during long content; 3D pauses when fully hidden | Full screen for long lists without resizing the canvas |
 | 2026-11-23 | Duplicate card copies (desktop grid hidden on phones) only claim the shared `layoutId` in their own mode | Two mounted layoutIds would morph the overlay out of the hidden card |
-| 2026-11-23 | `allowedDevOrigins: ["192.168.101.47"]` | Next 16 dev blocks dev assets for non-localhost origins; needed for phone testing |
 | 2026-11-23 | Mobile v2 prototyped on a separate `/flow` route | Review on a phone without breaking the working mobile journey |
 | 2026-11-23 | Flow canvas: `position: absolute` in an `overflow: clip` wrapper, 150lvh tall, translateY(scrollY − top − pad) per frame | Lusion's technique: page and canvas scroll together natively (no drift); padding hides edges on fast flicks; lvh avoids resizes when the URL bar moves |
 | 2026-11-23 | Packet route keyed to slot centres; size changes early in a flight; right-hand flight lane | Packet never covers captions (verified by the shot checks) |
@@ -194,18 +206,20 @@ Legend: `[ ]` todo · `[x]` done · `[~]` partial
 | 2026-11-24 | Built/In progress placed above/below the Core (not left/right) | Not enough width beside the Core on phones for readable lists |
 | 2026-11-24 | Website screenshot shows inside the browser-shaped Core only when the file exists; otherwise particle content bars | No 404s; screenshots still to be added |
 | 2026-11-24 | Data Core morph: GPU gets only aFrom/aTo (+ meta); CPU copies the pair when the chapter changes | 9 shapes × 10k particles would need 9 position attributes; two keep the shader simple and the attribute count low |
-| 2026-11-24 | Agents: cluster tap targets sit in the Core's top corners (QAgent left, Compliance right; was Onboarding until the content update) | Same positions as the clusters in the network; 44px targets that never cover the Core |
-| 2026-11-24 | Short mobile copy added in `coreText` (e.g. "Data that refreshes itself", "Let's build something" from the owner's brief; "Courses" satellite for Elitenex) | ≤ ~25 words per beat; facts unchanged |
+| 2026-11-24 | Agents: cluster tap targets sit in the Core's top corners (Report Review Agent left, Field Request right; was an earlier agent until the content update) | Same positions as the clusters in the network; 44px targets that never cover the Core |
+| 2026-11-24 | Short mobile copy added in `coreText` (e.g. "Data that refreshes itself", "Let's build something" from the owner's brief; "Courses" satellite for the course website) | ≤ ~25 words per beat; facts unchanged |
 | 2026-11-24 | Content update: no résumé anywhere; boot "Skip to projects" jumps to Where Data Is Born | Owner's request |
 | 2026-11-24 | Headline "I build full-stack websites, automations and AI agents." + new intro / summary / OG text | Full-stack website work was missing from the intro |
-| 2026-11-24 | "Practice project" → "Portfolio project" (status `portfolio`); LocalPilot keeps "In development", context "Portfolio project" | Owner's wording |
-| 2026-11-24 | Onboarding Agent removed everywhere (project, /work page, image folder, metrics, 3D); QAgent added (left cluster, first beat) | Owner's request. QAgent sits where Onboarding was so the 3D layout stays |
-| 2026-11-24 | Impact = before → after statements, no numbers. Mobile: "MANY PEOPLE" struck outline → "ONE EMAIL"; Core shape 6 is now "many → one" (ring of people collapses into one envelope) | No invented numbers after the onboarding metric was removed |
+| 2026-11-24 | "Practice project" → "Portfolio project" (status `portfolio`); LocalPilot keeps "In development" | Owner's wording |
+| 2026-11-24 | an earlier agent removed everywhere (project, /work page, image folder, metrics, 3D); Report Review Agent added (left cluster, first beat) | Owner's request. Report Review Agent sits where an earlier agent was so the 3D layout stays |
+| 2026-11-24 | Impact = before → after statements, no numbers. Mobile: "MANY PEOPLE" struck outline → "ONE EMAIL"; Core shape 6 is now "many → one" (ring of people collapses into one envelope) | No invented numbers after an earlier metric was removed |
 | 2026-11-24 | Experience: no dates, no timeline (ExperienceList); each item has a `short` line for the mobile beat; Data Core gets a third Builder beat (portfolio projects) | Owner's request: explain the work instead |
-| 2026-11-24 | Cards show `highlights` (3–4 feature lines) for websites and agents | Masstech / Elitenex read as one-liners before |
+| 2026-11-24 | Cards show `highlights` (3–4 feature lines) for websites and agents | Two website projects read as one-liners before |
 | 2026-11-25 | "/" picks the experience on the server: proxy rewrite (not redirect) to static `/m` for phones / tablets, cookie override; the browser corrects wrong guesses by setting the cookie and reloading "/" | Right page on the first response, URL stays "/", both pages stay prerendered; the proxy runs before Vercel's CDN cache, so the cache holds 2 variants (by device), not one per user agent |
 | 2026-11-25 | Boot terminal never closes on its own (repeat-visit auto hand-off removed; repeat visits show the lines instantly and wait). Closes only on Start / Skip, empty Enter, Esc or a navigating command. New help list, hint line, block cursor | Owner: no auto mode |
 | 2026-11-25 | Device query is `(max-width: 1023.98px), (pointer: coarse)` without the motion preference; reduced motion on a phone gets the Data Core's stacked layout | Device and motion are separate decisions |
+| 2026-11-30 | Company showcase: four impact statements → desktop impact grid 2 / 4 columns (was 3); one extra mobile beat (`impact.websites`); case-study section "My role" removed | Four tiles in a 3-column grid leave an orphan; the brief's case-study order has no role |
+| 2026-11-30 | Unknown /work slugs answer 404 from the proxy (slug list from `content.ts`) | The case-study page reads params inside Suspense for instant navigation, so its own notFound() can only stream a 404 UI with status 200 |
 | 2026-11-23 | React pinned with `~19.3.1` in package.json | Stops `npm update` from pulling 19.4, which R3F 9 doesn't support |
 
 ## Backlog

@@ -3,7 +3,7 @@ import { ContactLinks } from "@/components/ui/ContactLinks";
 import { MetricGrid } from "@/components/ui/MetricGrid";
 import { SkillGroups } from "@/components/ui/SkillGroups";
 import { ExperienceList } from "@/components/ui/ExperienceList";
-import { experience, getChapter, skillGroups } from "@/data/content";
+import { experience, getChapter, skillGroups, uiText } from "@/data/content";
 
 export function ClassicImpact() {
   const chapter = getChapter("impact");
@@ -16,7 +16,7 @@ export function ClassicImpact() {
 
 export function ClassicSkills() {
   return (
-    <ClassicSection id="skills" number="03" label="Skills" title="Skills across the stack" accent="the stack">
+    <ClassicSection id="skills" number="03" label={uiText.sections.services.label} title={uiText.sections.services.title} accent={uiText.sections.services.accent}>
       <SkillGroups groups={skillGroups} />
     </ClassicSection>
   );
@@ -24,7 +24,7 @@ export function ClassicSkills() {
 
 export function ClassicExperience() {
   return (
-    <ClassicSection id="experience" number="04" label="Experience" title="Experience">
+    <ClassicSection id="experience" number="04" label={uiText.sections.process.label} title={uiText.sections.process.title} accent={uiText.sections.process.accent}>
       <ExperienceList items={experience} />
     </ClassicSection>
   );

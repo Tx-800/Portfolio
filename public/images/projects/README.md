@@ -22,12 +22,12 @@ After adding files, restart `npm run dev`, or rebuild for production (Vercel reb
 | Folder | Expected files |
 |---|---|
 | `ovi-iot-solutions/` | `hero.png` (home page) · `solution.png` (a solution page) · `contact.png` (contact form) |
-| `masstech-business-solutions/` | `hero.png` (home page) · `careers.png` (careers form) · `admin.png` (admin dashboard, personal data blurred) |
-| `elitenex/` | `hero.png` (course listing) · `syllabus.png` (syllabus lead-capture form) |
+| `corporate-website-hiring-system/` | `hero.png` (home page) · `careers.png` (careers form) · `admin.png` (admin dashboard, personal data blurred) |
+| `course-admissions-website/` | `hero.png` (course listing) · `syllabus.png` (syllabus lead-capture form) |
 | `localpilot/` | `hero.png` (dashboard) · `approval.png` (post approval) |
-| `snowflake-data-platform/` | optional `hero.png`: NDA-safe cover only. The flow diagram is generated automatically |
-| `staleness-agent/` | optional `hero.png`: NDA-safe cover only |
-| `qagent/` | optional `hero.png`: NDA-safe cover only |
-| `compliance-agent/` | optional `hero.png`: NDA-safe cover only |
+| `live-data-platform/` | optional `hero.png`: NDA-safe cover only. The flow diagram is generated automatically |
+| `data-freshness-agent/` | optional `hero.png`: NDA-safe cover only |
+| `report-review-agent/` | optional `hero.png`: NDA-safe cover only |
+| `email-to-database-agent/` | optional `hero.png`: NDA-safe cover only |
 
 Optional covers show nothing while missing (no placeholder), because these are internal tools under NDA.

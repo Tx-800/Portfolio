@@ -23,8 +23,8 @@ interface Bar {
 
 /**
  * Abstract bars only: the statements live in the HTML tiles. Each group shows the shape of a result:
- *  - compliance: many muted bars (many people + a developer) next to one small glowing bar (one email)
- *  - QAgent: four equal bars, every test report answered the same way, automatically
+ *  - fields: many muted bars (many people + a developer) next to one small glowing bar (one email)
+ *  - Report review: four equal bars, every test report answered the same way, automatically
  *  - freshness: seven equal bars, a steady daily rhythm
  */
 const BARS: Bar[] = [

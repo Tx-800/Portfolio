@@ -1,16 +1,14 @@
 import { Accented } from "@/components/ui/Accented";
 import { ContactLinks } from "@/components/ui/ContactLinks";
 import { Container } from "@/components/ui/Container";
-import { Txt } from "@/components/ui/Txt";
-import { metrics, profile } from "@/data/content";
+import { metrics, profile, uiText } from "@/data/content";
 
 /** "Facts in 10 seconds": who, what, now, results, stack — all above the fold on desktop. */
 export function ClassicHero() {
   const facts: { term: string; detail: React.ReactNode }[] = [
-    { term: "Now", detail: <Txt>{profile.currently}</Txt> },
-    { term: "Focus", detail: profile.focus },
+    { term: uiText.facts.focus, detail: profile.focus },
     {
-      term: "Results",
+      term: uiText.facts.results,
       detail: (
         <ul className="space-y-1">
           {metrics.map((m) => (
@@ -28,7 +26,7 @@ export function ClassicHero() {
         </ul>
       ),
     },
-    { term: "Stack", detail: profile.stackHighlights.join(" · ") },
+    { term: uiText.facts.stack, detail: profile.stackHighlights.join(" · ") },
   ];
 
   return (

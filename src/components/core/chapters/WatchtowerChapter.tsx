@@ -9,7 +9,7 @@ import { coreText, getChapter, getProject } from "@/data/content";
  */
 export function WatchtowerChapter() {
   const watchtower = getChapter("watchtower");
-  const project = getProject("staleness-agent");
+  const project = getProject("data-freshness-agent");
   if (!project) return null;
   return (
     <section id="watchtower" aria-labelledby="core-watchtower" className={sceneClass}>

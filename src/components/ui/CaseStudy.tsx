@@ -11,7 +11,7 @@ import { ProjectLinks } from "@/components/ui/ProjectLinks";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TechChips } from "@/components/ui/TechChips";
 import { Txt } from "@/components/ui/Txt";
-import { projects, type Project } from "@/data/content";
+import { projects, uiText, type Project } from "@/data/content";
 
 interface Section extends TocItem {
   content: React.ReactNode;
@@ -20,13 +20,14 @@ interface Section extends TocItem {
 /** Builds the case study sections in the brief's fixed order; the TOC reads the same list. */
 function buildSections(project: Project): Section[] {
   const cs = project.caseStudy;
+  const t = uiText.caseStudy.sections;
   const sections: (Section | false)[] = [
-    { id: "overview", title: "Overview", content: <p><Txt>{cs.overview}</Txt></p> },
-    { id: "problem", title: "The problem", content: <Paragraphs items={cs.problem} /> },
-    { id: "built", title: "What I built", content: <Paragraphs items={cs.built} /> },
+    { id: "overview", title: t.overview, content: <p><Txt>{cs.overview}</Txt></p> },
+    { id: "problem", title: t.challenge, content: <Paragraphs items={cs.problem} /> },
+    { id: "built", title: t.built, content: <Paragraphs items={cs.built} /> },
     !!cs.progress && {
       id: "progress",
-      title: "Built vs in progress",
+      title: t.progress,
       content: (
         <div className="grid gap-6 sm:grid-cols-2">
           <div className="card p-6">
@@ -40,13 +41,12 @@ function buildSections(project: Project): Section[] {
         </div>
       ),
     },
-    { id: "features", title: "Key features", content: <BulletList items={cs.features} /> },
-    { id: "how-it-works", title: "How it works", content: <FlowSteps steps={cs.flow} /> },
-    { id: "role", title: "My role", content: <p><Txt>{cs.role}</Txt></p> },
-    { id: "tech", title: "Tech stack", content: <TechChips items={project.tech} /> },
+    { id: "features", title: t.features, content: <BulletList items={cs.features} /> },
+    { id: "how-it-works", title: t.how, content: <FlowSteps steps={cs.flow} /> },
+    { id: "tech", title: t.tech, content: <TechChips items={project.tech} /> },
     {
       id: "results",
-      title: "Results / impact",
+      title: t.outcome,
       content: (
         <ul className="grid gap-4 sm:grid-cols-2">
           {cs.results.map((r) => (
@@ -59,7 +59,7 @@ function buildSections(project: Project): Section[] {
     },
     {
       id: "status",
-      title: "Status",
+      title: t.status,
       content: (
         <div className="flex flex-wrap items-center gap-3">
           <StatusBadge status={project.status} />
@@ -68,10 +68,10 @@ function buildSections(project: Project): Section[] {
         </div>
       ),
     },
-    { id: "links", title: "Links", content: <ProjectLinks project={project} /> },
+    { id: "links", title: t.links, content: <ProjectLinks project={project} /> },
     {
       id: "media",
-      title: project.caseStudy.media.some((m) => m.kind === "diagram") ? "Diagram" : "Screenshots",
+      title: project.caseStudy.media.some((m) => m.kind === "diagram") ? t.diagram : t.screenshots,
       content: <MediaGallery project={project} />,
     },
   ];

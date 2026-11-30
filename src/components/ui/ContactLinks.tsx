@@ -1,34 +1,36 @@
-import { MailIcon } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
+import { MailIcon, MessageCircleIcon } from "lucide-react";
+import { LinkedinIcon } from "@/components/ui/BrandIcons";
 import { ButtonLink } from "@/components/ui/Button";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { Txt } from "@/components/ui/Txt";
-import { contact } from "@/data/content";
+import { contact, coreText } from "@/data/content";
 import { cn } from "@/lib/utils";
 
-/** Email (primary + copy), GitHub, LinkedIn. Missing URLs render as placeholders. */
+/** Email us (primary + copy), then WhatsApp / LinkedIn when given. A missing email renders as a placeholder. */
 export function ContactLinks({ className }: { className?: string }) {
   return (
     <div className={cn("flex flex-wrap items-center gap-3", className)}>
-      <ButtonLink href={`mailto:${contact.email}`} icon={<MailIcon />}>
-        {contact.email}
-      </ButtonLink>
-      <CopyEmailButton email={contact.email} />
-
-      {contact.github ? (
-        <ButtonLink href={contact.github} variant="secondary" icon={<GithubIcon />}>
-          GitHub
-        </ButtonLink>
+      {contact.email ? (
+        <>
+          <ButtonLink href={`mailto:${contact.email}`} icon={<MailIcon />}>
+            {coreText.links.email}
+          </ButtonLink>
+          <CopyEmailButton email={contact.email} />
+        </>
       ) : (
-        <Placeholder label="GitHub URL" />
+        <Placeholder label="business email" />
       )}
 
-      {contact.linkedin ? (
-        <ButtonLink href={contact.linkedin} variant="secondary" icon={<LinkedinIcon />}>
-          LinkedIn
+      {contact.phone && (
+        <ButtonLink href={`https://wa.me/${contact.phone.replace(/\D/g, "")}`} variant="secondary" icon={<MessageCircleIcon />}>
+          {coreText.links.phone}
         </ButtonLink>
-      ) : (
-        <Placeholder label="LinkedIn URL" />
+      )}
+
+      {contact.linkedin && (
+        <ButtonLink href={contact.linkedin} variant="secondary" icon={<LinkedinIcon />}>
+          {coreText.links.linkedin}
+        </ButtonLink>
       )}
     </div>
   );

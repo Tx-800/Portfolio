@@ -7,7 +7,7 @@ import { DEVICE_COOKIE, MOBILE_QUERY, MOBILE_ROUTE, screenDevice, type Device } 
 const SETTLE_MS = 400;
 /** Safety net: never bounce between the two experiences more than this per minute. */
 const MAX_SWITCHES = 2;
-const SWITCH_KEY = "yg-device-switches";
+const SWITCH_KEY = "site-device-switches";
 
 /**
  * The browser's double-check of the server's guess (see proxy.ts). Rendered by both "/"

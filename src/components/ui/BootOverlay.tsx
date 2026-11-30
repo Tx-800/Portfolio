@@ -13,7 +13,7 @@ import { uiStore } from "@/store/ui";
 
 type Mode = "full" | "instant" | "none";
 
-const SESSION_KEY = "yg-boot-seen";
+const SESSION_KEY = "site-boot-seen";
 /** Typing speed: characters per tick, ms per tick, pause between lines. */
 const CHARS_PER_TICK = 2;
 const TICK_MS = 16;

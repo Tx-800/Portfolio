@@ -4,7 +4,7 @@ import { ProjectSpotlight } from "@/components/ui/ProjectSpotlight";
 import { getChapter, getProject } from "@/data/content";
 
 export function PipelineSection() {
-  const project = getProject("snowflake-data-platform");
+  const project = getProject("live-data-platform");
 
   return (
     <ChapterSection chapter={getChapter("pipeline")} layout="left">

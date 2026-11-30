@@ -272,11 +272,11 @@ async function corePass(browser, base, vp, problems) {
 
 /** Other pages (full-page screenshots): Classic View, a standalone case study, the 404. */
 async function pagesPass(browser, base, problems) {
-  const pages = [
-    ["classic", "/classic"],
-    ["work", "/work/localpilot"],
-    ["404", "/this-page-does-not-exist"],
-  ];
+  // Every case study, found from the Classic View's links (so the list never goes stale).
+  const html = await fetch(`${base}/classic`).then((r) => r.text());
+  const slugs = [...new Set([...html.matchAll(/href="\/work\/([a-z0-9-]+)"/g)].map((m) => m[1]))];
+  if (!slugs.length) problems.push("[pages] no /work links found on /classic");
+  const pages = [["classic", "/classic"], ...slugs.map((slug) => [`work-${slug}`, `/work/${slug}`]), ["404", "/this-page-does-not-exist"]];
   for (const vp of [DESKTOP, PHONES[0]]) {
     const page = await browser.newPage();
     await page.setUserAgent(vp.mobile ? UA.iphone : UA.mac);
