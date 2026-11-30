@@ -31,7 +31,7 @@ export function Header() {
           </Link>
           <a
             href={contactHref}
-            className="inline-flex min-h-11 items-center rounded-full bg-heading px-4 text-[0.875rem] font-semibold text-bg transition-shadow duration-300 hover:shadow-glow"
+            className="inline-flex min-h-11 items-center rounded-full bg-heading px-4 text-[0.875rem] font-semibold whitespace-nowrap text-bg transition-shadow duration-300 hover:shadow-glow"
           >
             {uiText.header.cta}
           </a>

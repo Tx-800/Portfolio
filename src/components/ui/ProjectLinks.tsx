@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import type { Project } from "@/data/content";
 import { cn } from "@/lib/utils";
 
-/** Live / repo links, "Coming soon", or a note that internal tools have no public link. */
+/** Live / repo links, "Coming soon", or the project's note on why there is no public link. */
 export function ProjectLinks({ project, className }: { project: Project; className?: string }) {
   const { live, repo, comingSoon } = project.links;
 
@@ -28,7 +28,7 @@ export function ProjectLinks({ project, className }: { project: Project; classNa
       {!live && !repo && !comingSoon && (
         <span className="inline-flex min-h-11 items-center gap-2 text-[0.9375rem] text-muted">
           <LockIcon aria-hidden="true" className="size-4" />
-          Internal tool — no public link
+          {project.links.note ?? "No public link"}
         </span>
       )}
     </div>

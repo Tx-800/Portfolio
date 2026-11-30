@@ -88,6 +88,8 @@ export interface ProjectLinks {
   repo?: string;
   /** Shows "Coming soon" instead of a live link. */
   comingSoon?: boolean;
+  /** Shown when there is no link at all, e.g. "Concept — not published". */
+  note?: string;
 }
 
 export interface Project {
@@ -519,7 +521,7 @@ export const projects: Project[] = [
       "Automatic emails to the applicant and to HR",
       "Admin dashboard with filters and Excel export",
     ],
-    links: {},
+    links: { note: "Client site — no public link" },
     caseStudy: {
       overview:
         "A corporate website for an IT services company, plus a working careers system that takes the manual work out of hiring.",
@@ -574,7 +576,7 @@ export const projects: Project[] = [
       "Chatbot for common questions",
       "Glassmorphism UI, fully responsive",
     ],
-    links: {},
+    links: { note: "Concept — not published" },
     caseStudy: {
       overview:
         "A course and admissions website concept: students browse the courses, download a detailed syllabus after sharing their contact details, and get instant answers from a chatbot.",
@@ -685,7 +687,7 @@ export const projects: Project[] = [
     summary:
       "Pipelines bring data from databases and marketing feeds into one platform, where tables refresh on their own — so reports always show today's numbers.",
     tech: ["Snowflake", "Dynamic tables", "SQL", "Python", "pm2"],
-    links: {},
+    links: { note: "Private systems — no public link" },
     caseStudy: {
       overview:
         "A data platform that brings operational databases and marketing feeds into one place and keeps the reporting tables up to date automatically.",
@@ -730,7 +732,7 @@ export const projects: Project[] = [
     summary:
       "Checks every table every day, alerts the team when data is older than 24 hours and uses AI to suggest the likely cause.",
     tech: ["Snowflake", "Snowflake Cortex", "SQL"],
-    links: {},
+    links: { note: "Private systems — no public link" },
     caseStudy: {
       overview:
         "An agent that checks every table every day, alerts the team when data is older than 24 hours, sends a daily report and uses AI to suggest the likely cause.",
@@ -784,7 +786,7 @@ export const projects: Project[] = [
       "Emails the outcome back",
       "“View report” button opens the full report",
     ],
-    links: {},
+    links: { note: "Private systems — no public link" },
     caseStudy: {
       overview:
         "An agent that analyses test reports against predefined rules, stores the results and emails the outcome, with a “View report” button that opens the full stored report.",
@@ -831,7 +833,7 @@ export const projects: Project[] = [
       "Replies when it's done",
       "No developer involved",
     ],
-    links: {},
+    links: { note: "Private systems — no public link" },
     caseStudy: {
       overview:
         "An agent that lets the right person add a new database field just by sending an email. It adds the field automatically and replies when it's done — no developer, no back-and-forth.",
@@ -913,7 +915,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    name: "Apps & automation",
+    name: "Software",
     skills: [
       { name: "Web applications", note: "dashboards, portals" },
       { name: "Workflow automation", note: "less manual work" },
